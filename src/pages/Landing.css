@@ -207,3 +207,56 @@
   z-index: -1;
   pointer-events: none;
 }
+
+.nl-header-dock {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  min-height: clamp(90px, 7vw, 122px);
+  pointer-events: none;
+}
+
+.nl-header-dock > .nl-header {
+  pointer-events: auto;
+  border: 1px solid transparent;
+}
+
+.nl-header-dock[data-scrolled="true"] {
+  padding-top: 10px;
+}
+
+.nl-header-dock[data-scrolled="true"] > .nl-header {
+  width: min(2240px, calc(100% - 2 * max(10px, var(--nl-gutter) - 14px)));
+  min-height: 66px;
+  padding-inline: 13px;
+  border-color: #d8e4f4;
+  border-radius: 20px;
+  background: #f8faff;
+  box-shadow: 0 8px 25px #162d591c;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .nl-header-dock[data-scrolled="true"] > .nl-header {
+    background: #f8faffc7;
+    backdrop-filter: blur(16px) saturate(1.25);
+  }
+}
+
+.noviq-landing :is(main, main [id]) {
+  scroll-margin-top: 96px;
+}
+
+.nl-header-dock[data-scrolled="true"] .nl-mobile-nav {
+  top: calc(100% + 6px);
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+}
+
+@media (max-width: 899px) {
+  .nl-header-dock { min-height: 90px; }
+}
+
+@media (max-width: 599px) {
+  .nl-header-dock { min-height: 82px; }
+  .nl-header-dock[data-scrolled="true"] > .nl-header { padding-inline: 9px; }
+}

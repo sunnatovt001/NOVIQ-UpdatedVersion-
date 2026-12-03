@@ -21,10 +21,18 @@ export const Landing = () => {
   const auth = getAuthCopy(locale);
   const [authMode, setAuthMode] = useState<AuthMode | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const header = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLElement>(null);
   const tracks = ["IELTS", "SAT", "HSK", "CEFR", copy.school, copy.university];
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 16);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -77,32 +85,34 @@ export const Landing = () => {
     <div className="noviq-landing" id="landing-home" lang={locale} onClick={followAnchor}>
       <PointerDots className="nl-pointer-dots" />
       <a className="nl-skip" href="#landing-main">{copy.skip}</a>
-      <header ref={header} className="nl-header">
-        <a className="nl-brand" href="#landing-home" aria-label="NOVIQ"><img src="/noviq-logo.jpeg" alt="" width="40" height="40"/><span>NOVIQ</span></a>
-        <nav className="nl-desktop-nav" aria-label={copy.menu}>
-          <a className="nl-home-link" href="#landing-home">{copy.home}</a>
-          <a href="#study-tools">{copy.features}</a>
-          <a href="#exam-tracks">{copy.tracks}</a>
-        </nav>
-        <label className="nl-language"><span className="nl-sr-only">{copy.language}</span>
-          <select value={locale} onChange={event => {
-            const value = event.target.value;
-            if (value === "en" || value === "uz" || value === "ru") setLocale(value);
-          }}><option value="en" lang="en">English</option><option value="uz" lang="uz">O‘zbekcha</option><option value="ru" lang="ru">Русский</option></select>
-        </label>
-        <div className="nl-header-actions">
-          <button type="button" className="nl-signin" onClick={() => openAuth("login")}>{auth.signIn}</button>
-          <button type="button" className="nl-primary" onClick={() => openAuth("signup")}>{copy.start}<ArrowRight size={17} aria-hidden="true"/></button>
-        </div>
-        <button ref={menuButton} type="button" className="nl-menu-button" aria-label={menuOpen ? copy.closeMenu : copy.menu} aria-expanded={menuOpen} aria-controls="landing-menu" onClick={() => setMenuOpen(value => !value)}>{menuOpen ? <X size={22} aria-hidden="true"/> : <Menu size={22} aria-hidden="true"/>}</button>
-        {menuOpen && <nav ref={menu} id="landing-menu" className="nl-mobile-nav" aria-label={copy.menu}>
-          <a href="#landing-home" onClick={goToSection}>{copy.home}</a>
-          <a href="#study-tools" onClick={goToSection}>{copy.features}</a>
-          <a href="#exam-tracks" onClick={goToSection}>{copy.tracks}</a>
-          <button type="button" onClick={() => openAuth("login")}>{auth.signIn}</button>
-          <button type="button" className="nl-primary" onClick={() => openAuth("signup")}>{copy.start}</button>
-        </nav>}
-      </header>
+      <div className="nl-header-dock" data-scrolled={scrolled}>
+        <header ref={header} className="nl-header">
+          <a className="nl-brand" href="#landing-home" aria-label="NOVIQ"><img src="/noviq-logo.jpeg" alt="" width="40" height="40"/><span>NOVIQ</span></a>
+          <nav className="nl-desktop-nav" aria-label={copy.menu}>
+            <a className="nl-home-link" href="#landing-home">{copy.home}</a>
+            <a href="#study-tools">{copy.features}</a>
+            <a href="#exam-tracks">{copy.tracks}</a>
+          </nav>
+          <label className="nl-language"><span className="nl-sr-only">{copy.language}</span>
+            <select value={locale} onChange={event => {
+              const value = event.target.value;
+              if (value === "en" || value === "uz" || value === "ru") setLocale(value);
+            }}><option value="en" lang="en">English</option><option value="uz" lang="uz">O‘zbekcha</option><option value="ru" lang="ru">Русский</option></select>
+          </label>
+          <div className="nl-header-actions">
+            <button type="button" className="nl-signin" onClick={() => openAuth("login")}>{auth.signIn}</button>
+            <button type="button" className="nl-primary" onClick={() => openAuth("signup")}>{copy.start}<ArrowRight size={17} aria-hidden="true"/></button>
+          </div>
+          <button ref={menuButton} type="button" className="nl-menu-button" aria-label={menuOpen ? copy.closeMenu : copy.menu} aria-expanded={menuOpen} aria-controls="landing-menu" onClick={() => setMenuOpen(value => !value)}>{menuOpen ? <X size={22} aria-hidden="true"/> : <Menu size={22} aria-hidden="true"/>}</button>
+          {menuOpen && <nav ref={menu} id="landing-menu" className="nl-mobile-nav" aria-label={copy.menu}>
+            <a href="#landing-home" onClick={goToSection}>{copy.home}</a>
+            <a href="#study-tools" onClick={goToSection}>{copy.features}</a>
+            <a href="#exam-tracks" onClick={goToSection}>{copy.tracks}</a>
+            <button type="button" onClick={() => openAuth("login")}>{auth.signIn}</button>
+            <button type="button" className="nl-primary" onClick={() => openAuth("signup")}>{copy.start}</button>
+          </nav>}
+        </header>
+      </div>
       <main id="landing-main">
         <section className="nl-hero nl-container" aria-labelledby="landing-title">
           <div className="nl-hero-copy">
