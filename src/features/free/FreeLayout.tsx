@@ -3,6 +3,7 @@ import { XpIndicator } from "@/src/features/progression/XpIndicator";
 import { useNotificationDismiss } from "@/src/lib/useNotificationDismiss";
 import { getProfileAvatar } from '@/src/lib/profileAvatar';
 import './free-dashboard.css';
+import './free-workspace.css';
 import './free-planner.css';
 import {useProCopy} from '@/src/features/pro/proCopy';
 import {useMembership} from '@/src/features/pro/MembershipContext';
@@ -733,7 +734,7 @@ export const Layout: React.FC<{
       {/* Main Content */}
       <main ref={mainContent} tabIndex={-1} aria-label={[...primaryMenuItems, ...secondaryMenuItems].find(item => item.id === activeTab)?.label} className="relative flex flex-1 flex-col overflow-hidden pb-[calc(4.75rem+env(safe-area-inset-bottom))] pt-[calc(5rem+env(safe-area-inset-top))] lg:pb-0 lg:pt-0">
         <div className="app-main-surface pointer-events-none absolute inset-0 rounded-[2rem] border border-[#E5E7EB] bg-white/45" />
-        {activeTab === "dashboard" && <div className="ft-toolbar relative z-[300] hidden h-14 shrink-0 items-center justify-between px-10 lg:flex xl:px-14"><span>Workspace / Dashboard</span><div className="flex items-center gap-3"><XpIndicator/><HeaderLanguagePicker/>{renderThemeToggleButton()}<div className="relative"><button type="button" className="theme-toggle flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E5E7EB] bg-white" aria-label={t('shell.notifications')} data-notification-trigger aria-expanded={notificationsOpen} onClick={()=>setNotificationsOpen(current=>!current)}><Bell size={18}/></button>{notificationDropdown}</div></div></div>}
+        {activeTab === "dashboard" && <div className="ft-toolbar relative z-[300] hidden h-14 shrink-0 items-center justify-between px-10 lg:flex xl:px-14"><div className="ft-toolbar-location"><LayoutDashboard size={18} aria-hidden="true"/><span><small>{t("shell.workspace")}</small><strong>Dashboard</strong></span></div><div className="flex items-center gap-3"><XpIndicator/><HeaderLanguagePicker/>{renderThemeToggleButton()}<div className="relative"><button type="button" className="theme-toggle flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E5E7EB] bg-white" aria-label={t('shell.notifications')} data-notification-trigger aria-expanded={notificationsOpen} onClick={()=>setNotificationsOpen(current=>!current)}><Bell size={18}/></button>{notificationDropdown}</div></div></div>}
         {activeTab !== "dashboard" && <header className={cn("relative z-[300] hidden shrink-0 items-center justify-between lg:flex", activeTab === "tutor" ? "h-20 px-5" : "h-28 px-10 xl:px-14")}>
           <div className="space-y-1">
             <h2 className="group flex items-center gap-3 text-3xl font-bold leading-none tracking-tight text-[#111827]">

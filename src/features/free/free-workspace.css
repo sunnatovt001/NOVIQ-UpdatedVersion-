@@ -1,0 +1,248 @@
+/* Matte surfaces and restrained accents shared by the Free workspace. */
+.free-dashboard-active:not(.pro-environment) > .app-sidebar nav button[aria-current="page"] {
+  border-color: transparent;
+  border-inline-start: 3px solid var(--noviq-accent);
+  border-radius: 10px;
+}
+
+.free-dashboard-active:not(.pro-environment) > .app-sidebar nav button {
+  min-height: 44px;
+}
+
+.free-dashboard-active:not(.pro-environment) .app-sidebar .ascend-membership-link {
+  background: var(--noviq-card) !important;
+  border: 1px solid var(--noviq-accent);
+  color: var(--noviq-accent) !important;
+  box-shadow: none !important;
+}
+
+.free-today .ft-next-agenda {
+  background: var(--noviq-card);
+  border: 1px solid var(--noviq-border);
+  padding: 18px;
+}
+
+.free-today .ft-next-agenda .ft-compass {
+  width: 28px;
+  height: 28px;
+}
+
+.free-today .ft-focus-ring {
+  display: grid;
+  place-items: center;
+  margin: 14px auto 0;
+  width: fit-content;
+}
+
+.ft-focus-ring > * {
+  grid-area: 1 / 1;
+}
+
+.ft-focus-ring > strong {
+  font-size: 25px;
+  font-variant-numeric: tabular-nums;
+}
+
+.free-today .ft-focus-ring svg circle:first-child {
+  color: var(--noviq-border);
+}
+
+.free-dashboard-active .free-focus > div.grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.free-focus .ff-dial {
+  box-shadow: none;
+}
+
+.free-focus .ff-modes,
+.free-focus .ff-controls {
+  width: min(100%, 520px);
+  margin-inline: auto;
+}
+
+.free-focus .ff-controls button:nth-child(2) {
+  box-shadow: none;
+}
+
+.free-dashboard-active .free-tutor-workspace .ftu-chat-header {
+  border-bottom: 1px solid var(--noviq-border);
+}
+
+.free-dashboard-active .free-tutor-workspace .tutor-composer {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.free-dashboard-active .free-library .fl-columns > main > header {
+  border-bottom: 1px solid var(--noviq-border);
+}
+
+.free-dashboard-active .free-flashcards .fc-metrics {
+  margin-block: 16px;
+}
+
+.free-dashboard-active .free-flashcards .fc-deck-tile {
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.free-dashboard-active .free-community .cg-panel {
+  box-shadow: none;
+}
+
+.free-dashboard-active .free-progress .fp-top-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.free-dashboard-active .free-plans .discovery-plans {
+  border: 1px solid var(--noviq-border);
+  border-radius: 14px;
+  background: var(--noviq-card);
+  padding: 12px;
+}
+
+.free-dashboard-active .free-plans .discovery-plan-pro {
+  background: var(--noviq-card);
+}
+
+.free-dashboard-active .free-profile .pf-main {
+  gap: 16px;
+}
+
+@media (min-width: 1251px) {
+  .free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-calendar-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 24%);
+  }
+
+  .free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-calendar-surface {
+    grid-area: 1 / 1;
+  }
+
+  .free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-task-rail {
+    grid-area: 1 / 2;
+    border-inline-start: 1px solid var(--sp-border);
+  }
+
+  .free-dashboard-active .free-focus > div.grid > aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+  }
+
+  .free-dashboard-active .free-focus > div.grid > aside > * {
+    margin: 0;
+  }
+}
+
+
+@media (min-width: 1024px) {
+  .free-dashboard-active:not(.pro-environment) > .app-sidebar.lg\:w-72 {
+    width: 224px;
+  }
+
+  .free-today .ft-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(265px, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .free-today .today-next-card.ft-next-agenda {
+    min-height: 108px;
+  }
+
+  .free-today .ft-next-agenda > div {
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .free-today .ft-next-agenda h2 + div {
+    margin-top: 4px;
+  }
+}
+
+.free-dashboard-active[data-free-page="dashboard"] .ft-toolbar {
+  background: var(--noviq-card);
+  border-bottom: 1px solid var(--noviq-border);
+}
+
+.ft-toolbar-location,
+.ft-plan-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ft-toolbar-location > svg,
+.ft-next-icon {
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--noviq-soft);
+  color: var(--noviq-accent);
+}
+
+.ft-toolbar-location span {
+  display: grid;
+  line-height: 1.35;
+}
+
+.ft-toolbar-location strong {
+  color: var(--noviq-text);
+  font-size: 15px;
+}
+
+.free-dashboard-active[data-free-page="dashboard"]:not(.dark) [data-page-scroll] {
+  background: radial-gradient(ellipse at 82% 0%, #e5eeff, transparent 48%), #f8faff;
+}
+
+.free-dashboard-active[data-free-page="dashboard"].dark [data-page-scroll] {
+  background: radial-gradient(ellipse at 82% 0%, #203655, transparent 48%), #101d30;
+}
+
+.free-today .today-next-card.ft-next-agenda {
+  background: var(--noviq-card);
+  border-color: var(--noviq-border);
+  border-inline-start: 3px solid var(--noviq-accent);
+  min-height: 112px;
+}
+
+.ft-next-icon {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+}
+
+.free-today .ft-next-agenda > div > div > div:first-child {
+  display: flex;
+  font-size: 12px;
+}
+
+.ft-plan-heading svg {
+  color: var(--noviq-accent);
+  flex-shrink: 0;
+}
+
+.free-today .ft-focus-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.free-today .ft-focus-card > p:not(.sr-only) {
+  grid-column: 1;
+  margin: 0;
+}
+
+.free-today .ft-focus-card .ft-focus-ring {
+  grid-area: 1 / 2 / span 3;
+  margin: 0;
+}
+
+.free-today .ft-focus-card .ft-focus-start {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}

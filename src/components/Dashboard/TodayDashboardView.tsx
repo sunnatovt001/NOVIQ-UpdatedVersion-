@@ -1,3 +1,4 @@
+import { ProgressRing } from './ProgressRing';
 import { SyncNotice } from "@/src/features/progression/SyncNotice";
 import React from "react";
 import {
@@ -11,11 +12,25 @@ import {
   Search,
   Timer,
   CalendarDays,
-  Compass,
+  ListTodo,
+  Mic,
+  Headphones,
+  PencilLine,
+  Play,
   Sparkles,
 } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 import { useLocale } from "@/src/contexts/LocaleContext";
+
+function TaskCategoryIcon({ category }: { category: string }) {
+  const value = category.toLowerCase();
+  const Icon = /speaking|gapirish|говорен/.test(value) ? Mic
+    : /listening|tinglash|аудирован/.test(value) ? Headphones
+    : /reading|o.qish|чтение/.test(value) ? BookOpen
+    : /writing|grammar|yozish|grammatika|письмо|граммат/.test(value) ? PencilLine
+    : ListTodo;
+  return <Icon size={16} aria-hidden="true" />;
+}
 
 export type TodayTask = {
   id: string;
@@ -157,8 +172,8 @@ export const TodayDashboardView = ({
 
       <div className="ft-grid grid gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.75fr)]">
         <div className="space-y-5">
-          <section className="today-next-card overflow-hidden rounded-[1.75rem] p-6 sm:p-8">
-            {freeDesign&&<Compass className="ft-compass" size={46} aria-hidden="true"/>}
+          <section className={cn(freeDesign && nextTask && "ft-next-agenda", "today-next-card overflow-hidden rounded-[1.75rem] p-6 sm:p-8")}>
+            {freeDesign && <span className="ft-next-icon">{nextTask ? <Play size={20} aria-hidden="true" /> : <CalendarDays size={20} aria-hidden="true" />}</span>}
             <div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#2148C7] dark:text-[#AFC3FF]">
@@ -203,7 +218,7 @@ export const TodayDashboardView = ({
           <section className="today-card rounded-[1.5rem] p-5 sm:p-6">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-[var(--noviq-text)]">{t("today.planTitle")}</h2>
+                <h2 className="ft-plan-heading text-lg font-bold text-[var(--noviq-text)]">{freeDesign && <ListTodo size={19} aria-hidden="true" />}{t("today.planTitle")}</h2>
                 <p className="mt-1 text-sm text-[var(--noviq-muted)]">{t("today.planSubtitle")}</p>
               </div>
               <span className="rounded-lg bg-[var(--noviq-soft)] px-3 py-1.5 text-sm font-semibold text-[var(--noviq-accent-hover)]">
@@ -223,7 +238,7 @@ export const TodayDashboardView = ({
                         ? "border-[#2E9D75] bg-[#E8F7F1] text-[#237A5C]"
                         : "border-[var(--noviq-border)] text-[var(--noviq-muted)]",
                     )}>
-                      {task.done ? <Check size={16} aria-hidden="true" /> : <Circle size={13} aria-hidden="true" />}
+                      {task.done ? <Check size={16} aria-hidden="true" /> : freeDesign ? <TaskCategoryIcon category={task.category} /> : <Circle size={13} aria-hidden="true" />}
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className={cn("truncate text-sm font-semibold text-[var(--noviq-text)]", task.done && "line-through opacity-60")}>
@@ -285,7 +300,7 @@ export const TodayDashboardView = ({
         </div>
 
         <aside className="space-y-5">
-          <section className="today-card rounded-[1.5rem] p-5 sm:p-6">
+          <section className={cn("today-card rounded-[1.5rem] p-5 sm:p-6", freeDesign && "ft-focus-card")}>
             <div className="flex items-center justify-between">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9EFFF] text-[#315EFB] dark:bg-white/5 dark:text-[#AFC3FF]">
                 <Timer size={19} aria-hidden="true" />
@@ -293,8 +308,9 @@ export const TodayDashboardView = ({
               <span className="text-sm font-semibold text-[var(--noviq-muted)]">{focusTargetProgress}%</span>
             </div>
             <p className="mt-5 text-sm font-semibold text-[var(--noviq-muted)]">{t("today.focusSelected")}</p>
-            <p className="mt-1 text-3xl font-bold tracking-[-0.04em] text-[var(--noviq-text)]">{focusTimeLabel}</p>
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--noviq-soft)]">
+            <p className={cn("mt-1 text-3xl font-bold tracking-[-0.04em] text-[var(--noviq-text)]", freeDesign && "sr-only")}>{focusTimeLabel}</p>
+            {freeDesign && <div className="ft-focus-ring" aria-hidden="true"><ProgressRing progress={focusTargetProgress} size={112} strokeWidth={8} color="#345cff" showValue={false} /><strong>{focusTimeLabel}</strong></div>}
+            <div className={cn("mt-4 h-2 overflow-hidden rounded-full bg-[var(--noviq-soft)]", freeDesign && "sr-only")}>
               <div className="h-full rounded-full bg-[#315EFB]" style={{ width: `${focusTargetProgress}%` }} />
             </div>
             <p className="mt-3 text-xs text-[var(--noviq-muted)]">{t("today.dailyTarget", { count: dailyTargetMinutes })}</p>
