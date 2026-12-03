@@ -21,7 +21,8 @@ export function PointerDots({ dark = false, className = "free-pointer-dots" }: {
     let opacity = 0;
     let pointerX = 0;
     let pointerY = 0;
-    let scrollPhase = 0;
+    let scrollPosition = 0;
+    let targetScrollPosition = 0;
 
     function draw() {
       frame = 0;
@@ -37,6 +38,10 @@ export function PointerDots({ dark = false, className = "free-pointer-dots" }: {
         return;
       }
 
+      const scrollDelta = targetScrollPosition - scrollPosition;
+      const scrolling = Math.abs(scrollDelta) > 0.15;
+      scrollPosition = scrolling ? scrollPosition + scrollDelta * 0.2 : targetScrollPosition;
+      const scrollPhase = scrollPosition % spacing;
       const bounds = canvas!.getBoundingClientRect();
       const x = pointerX - bounds.left;
       const y = pointerY - bounds.top;
@@ -58,7 +63,7 @@ export function PointerDots({ dark = false, className = "free-pointer-dots" }: {
         }
       }
 
-      if (visible ? opacity < 0.99 : opacity > 0) schedule();
+      if (scrolling || (visible ? opacity < 0.99 : opacity > 0)) schedule();
     }
 
     function schedule() {
@@ -86,14 +91,15 @@ export function PointerDots({ dark = false, className = "free-pointer-dots" }: {
     function scroll(event: Event) {
       const target = event.target;
       if (target === document) {
-        scrollPhase = window.scrollY % spacing;
+        targetScrollPosition = window.scrollY;
       } else if (target instanceof Element && workspace!.contains(target)) {
-        scrollPhase = target.scrollTop % spacing;
+        targetScrollPosition = target.scrollTop;
       } else {
         return;
       }
 
       if (visible) schedule();
+      else scrollPosition = targetScrollPosition;
     }
 
     function hide() {
