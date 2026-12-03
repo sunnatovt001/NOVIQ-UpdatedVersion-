@@ -299,3 +299,37 @@
     border-inline-start-color: var(--noviq-accent);
   }
 }
+
+.noviq-app.free-liquid-shell {
+  --free-sidebar-glass: linear-gradient(155deg, #ffffffee, #e9f1ffad);
+  --free-sidebar-edge: #d6e5f7;
+  --free-sidebar-highlight: #ffffffed;
+}
+
+.noviq-app.free-liquid-shell.dark {
+  --free-sidebar-glass: linear-gradient(155deg, #223851f7, #142339d9);
+  --free-sidebar-edge: #3a5578;
+  --free-sidebar-highlight: #bad5ff24;
+}
+
+.free-liquid-shell > .app-sidebar {
+  isolation: isolate;
+}
+
+.free-liquid-shell > .app-sidebar > .free-pointer-dots {
+  z-index: -1;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .noviq-app.free-liquid-shell > .app-sidebar {
+    background: var(--free-sidebar-glass) !important;
+    border-inline-end-color: var(--free-sidebar-edge);
+    box-shadow: inset -1px 0 0 var(--free-sidebar-highlight), 8px 0 26px #172f5912;
+    backdrop-filter: blur(14px) saturate(1.25);
+  }
+
+  .noviq-app.free-liquid-shell > .app-sidebar nav > button[aria-current="page"] {
+    background: color-mix(in srgb, var(--noviq-soft) 72%, transparent) !important;
+    border-radius: 15px;
+  }
+}

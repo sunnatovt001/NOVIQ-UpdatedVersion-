@@ -579,7 +579,7 @@ export const Layout: React.FC<{
   const isFreeWorkspace = ['dashboard','planner','tutor','notes','focus','flashcards','community','analytics','pricing','profile'].includes(activeTab);
 
   return (
-    <div data-free-page={activeTab} className={cn("noviq-app relative flex h-screen overflow-hidden font-sans", isFreeWorkspace && 'free-dashboard-active', (isDarkTheme || membership.cinematic) && "dark", membership.cinematic && "pro-environment")}>
+    <div data-free-page={activeTab} className={cn("noviq-app relative flex h-screen overflow-hidden font-sans", isFreeWorkspace && 'free-dashboard-active', !membership.cinematic && "free-liquid-shell", (isDarkTheme || membership.cinematic) && "dark", membership.cinematic && "pro-environment")}>
       <div className="app-bg pointer-events-none fixed inset-0 -z-20 overflow-hidden" />
 
       {/* Mobile Top Nav */}
@@ -732,11 +732,12 @@ export const Layout: React.FC<{
             <span className={cn(isSidebarCollapsed && "lg:hidden")}>{t("shell.signOut")}</span>
           </button>
         </div>
+        {!membership.cinematic && <PointerDots dark={isDarkTheme} />}
       </aside>
 
       {/* Main Content */}
       <main ref={mainContent} tabIndex={-1} aria-label={[...primaryMenuItems, ...secondaryMenuItems].find(item => item.id === activeTab)?.label} className="relative flex flex-1 flex-col overflow-hidden pb-[calc(4.75rem+env(safe-area-inset-bottom))] pt-[calc(5rem+env(safe-area-inset-top))] lg:pb-0 lg:pt-0">
-        {isFreeWorkspace && !membership.cinematic && <PointerDots dark={isDarkTheme} />}
+        {!membership.cinematic && <PointerDots dark={isDarkTheme} />}
         <div className="app-main-surface pointer-events-none absolute inset-0 rounded-[2rem] border border-[#E5E7EB] bg-white/45" />
         {activeTab === "dashboard" && <div className="ft-toolbar relative z-[300] hidden h-14 shrink-0 items-center justify-between px-10 lg:flex xl:px-14"><div className="ft-toolbar-location"><LayoutDashboard size={18} aria-hidden="true"/><span><small>{t("shell.workspace")}</small><strong>Dashboard</strong></span></div><div className="flex items-center gap-3"><XpIndicator/><HeaderLanguagePicker/>{renderThemeToggleButton()}<div className="relative"><button type="button" className="theme-toggle flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E5E7EB] bg-white" aria-label={t('shell.notifications')} data-notification-trigger aria-expanded={notificationsOpen} onClick={()=>setNotificationsOpen(current=>!current)}><Bell size={18}/></button>{notificationDropdown}</div></div></div>}
         {activeTab !== "dashboard" && <header className={cn("relative z-[300] hidden shrink-0 items-center justify-between lg:flex", activeTab === "tutor" ? "h-20 px-5" : "h-28 px-10 xl:px-14")}>
