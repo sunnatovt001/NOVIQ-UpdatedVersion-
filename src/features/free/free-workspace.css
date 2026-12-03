@@ -261,3 +261,41 @@
   height: 100%;
   pointer-events: none;
 }
+
+/* The Dashboard uses translucent surfaces over the existing Free wallpaper. */
+.free-dashboard-active[data-free-page="dashboard"]:not(.pro-environment) {
+  --dashboard-glass: linear-gradient(150deg, #ffffffeb, #f5f8ffac);
+  --dashboard-glass-edge: #ffffffed;
+  --dashboard-glass-shadow: inset 0 1px 0 #fff, 0 8px 24px #233e7310;
+}
+
+.free-dashboard-active.dark[data-free-page="dashboard"]:not(.pro-environment) {
+  --dashboard-glass: linear-gradient(150deg, #233954eb, #142339d9);
+  --dashboard-glass-edge: #abc8ff38;
+  --dashboard-glass-shadow: inset 0 1px 0 #caddff24, 0 8px 24px #050b1733;
+}
+
+.free-dashboard-active[data-free-page="dashboard"]:not(.pro-environment) .free-today
+  :is(.today-card, .today-next-card, .today-command) {
+  border-radius: 24px;
+}
+
+.free-dashboard-active[data-free-page="dashboard"]:not(.pro-environment) .free-today
+  :is(.today-primary-button, .today-secondary-button, .today-tool-button) {
+  border-radius: 16px;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .free-dashboard-active[data-free-page="dashboard"]:not(.pro-environment)
+    :is(.ft-toolbar, .free-today :is(.today-card, .today-next-card, .today-command, .today-secondary-button)) {
+    background: var(--dashboard-glass);
+    border-color: var(--dashboard-glass-edge);
+    box-shadow: var(--dashboard-glass-shadow);
+    backdrop-filter: blur(12px) saturate(1.25);
+  }
+
+  .free-dashboard-active[data-free-page="dashboard"]:not(.pro-environment)
+    .free-today .today-next-card.ft-next-agenda {
+    border-inline-start-color: var(--noviq-accent);
+  }
+}
