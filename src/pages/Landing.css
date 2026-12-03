@@ -213,34 +213,36 @@
   top: 0;
   z-index: 4;
   min-height: clamp(90px, 7vw, 122px);
-  padding-top: 14px;
   pointer-events: none;
 }
 
 .nl-header-dock > .nl-header {
   pointer-events: auto;
-  min-height: clamp(68px, 5vw, 86px);
-  padding-inline: clamp(10px, 1.4vw, 22px);
-  border: 1px solid #d8e4f4;
-  border-radius: 22px;
-  background: #f8faff;
-  box-shadow: 0 8px 25px #162d591c;
-}
-
-
-.nl-header-dock[data-scrolled="true"] {
-  padding-top: 10px;
+  min-height: clamp(78px, 6vw, 108px);
+  padding-inline: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  transform: translateY(0);
+  transition: transform 280ms ease, width 280ms ease, min-height 280ms ease,
+    padding-inline 280ms ease, border-radius 280ms ease, background-color 280ms ease,
+    border-color 280ms ease, box-shadow 280ms ease;
 }
 
 .nl-header-dock[data-scrolled="true"] > .nl-header {
-  width: min(1540px, calc(100% - 2 * var(--nl-gutter)));
+  width: min(1400px, calc(100% - 2 * var(--nl-gutter) - 8px));
   min-height: 64px;
-  border-radius: 18px;
+  padding-inline: clamp(8px, 1.4vw, 22px);
+  border-color: #d8e4f4;
+  border-radius: 20px;
+  background-color: #f8faff;
+  box-shadow: 0 8px 25px #162d591c;
+  transform: translateY(12px);
 }
 
 @supports (backdrop-filter: blur(1px)) {
-  .nl-header-dock > .nl-header {
-    background: #f8faffc7;
+  .nl-header-dock[data-scrolled="true"] > .nl-header {
+    background-color: #f8faffc7;
     backdrop-filter: blur(16px) saturate(1.25);
   }
 }
@@ -261,6 +263,5 @@
 
 @media (max-width: 599px) {
   .nl-header-dock { min-height: 82px; }
-  .nl-header-dock > .nl-header { padding-inline: 8px; gap: 8px; }
-  .nl-header-dock { padding-top: 10px; }
+  .nl-header-dock > .nl-header { gap: 8px; }
 }
