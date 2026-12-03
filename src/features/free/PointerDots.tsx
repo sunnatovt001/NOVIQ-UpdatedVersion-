@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 const spacing = 22;
 const radius = 135;
 
-export function PointerDots({ dark }: { dark: boolean }) {
+export function PointerDots({ dark = false, className = "free-pointer-dots" }: { dark?: boolean; className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -62,8 +62,8 @@ export function PointerDots({ dark }: { dark: boolean }) {
     }
 
     function resize() {
-      width = workspace!.clientWidth;
-      height = workspace!.clientHeight;
+      width = canvas!.clientWidth;
+      height = canvas!.clientHeight;
       scale = Math.min(window.devicePixelRatio, 2);
       canvas!.width = Math.round(width * scale);
       canvas!.height = Math.round(height * scale);
@@ -73,7 +73,7 @@ export function PointerDots({ dark }: { dark: boolean }) {
 
     function move(event: PointerEvent) {
       if (event.pointerType === "touch" || reducedMotion.matches) return;
-      const bounds = workspace!.getBoundingClientRect();
+      const bounds = canvas!.getBoundingClientRect();
       x = event.clientX - bounds.left;
       y = event.clientY - bounds.top;
       visible = true;
@@ -86,7 +86,7 @@ export function PointerDots({ dark }: { dark: boolean }) {
     }
 
     const observer = new ResizeObserver(resize);
-    observer.observe(workspace);
+    observer.observe(canvas);
     workspace.addEventListener("pointermove", move, { passive: true });
     workspace.addEventListener("pointerleave", hide);
     window.addEventListener("blur", hide);
@@ -103,5 +103,5 @@ export function PointerDots({ dark }: { dark: boolean }) {
     };
   }, [dark]);
 
-  return <canvas ref={canvasRef} className="free-pointer-dots" aria-hidden="true" />;
+  return <canvas ref={canvasRef} className={className} aria-hidden="true" />;
 }

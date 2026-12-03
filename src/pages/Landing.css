@@ -198,3 +198,12 @@
 @media (prefers-reduced-motion: reduce) {
   .noviq-landing *, .noviq-landing *::before, .noviq-landing *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.nl-pointer-dots {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: -1;
+  pointer-events: none;
+}

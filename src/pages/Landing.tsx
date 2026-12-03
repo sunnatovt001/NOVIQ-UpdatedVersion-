@@ -8,6 +8,7 @@ import type { AuthMode } from "@/src/features/auth/AuthDialog";
 import { DeferredAuthDialog } from "@/src/features/auth/DeferredAuthDialog";
 import { LandingStudents } from "@/src/features/landing/LandingStudents";
 import { getPublicLandingCopy, landingFeatureRoutes } from "@/src/features/landing/landingContent";
+import { PointerDots } from "@/src/features/free/PointerDots";
 import "./Landing.css";
 
 const featureIcons = [CalendarDays, Layers, Music, ChartNoAxesColumn, Sparkles, BookOpen];
@@ -74,6 +75,7 @@ export const Landing = () => {
 
   return (
     <div className="noviq-landing" id="landing-home" lang={locale} onClick={followAnchor}>
+      <PointerDots className="nl-pointer-dots" />
       <a className="nl-skip" href="#landing-main">{copy.skip}</a>
       <header ref={header} className="nl-header">
         <a className="nl-brand" href="#landing-home" aria-label="NOVIQ"><img src="/noviq-logo.jpeg" alt="" width="40" height="40"/><span>NOVIQ</span></a>
