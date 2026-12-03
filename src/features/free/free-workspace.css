@@ -194,12 +194,19 @@
   font-size: 15px;
 }
 
-.free-dashboard-active[data-free-page="dashboard"]:not(.dark) [data-page-scroll] {
-  background: radial-gradient(ellipse at 82% 0%, #e5eeff, transparent 48%), #f8faff;
+/* Keep the background fixed to the workspace while each page scrolls. */
+.noviq-app.free-dashboard-active[data-free-page]:not(.pro-environment) > main {
+  background: #f8faff url("/noviq-free-background.webp") right top / cover no-repeat;
 }
 
-.free-dashboard-active[data-free-page="dashboard"].dark [data-page-scroll] {
-  background: radial-gradient(ellipse at 82% 0%, #203655, transparent 48%), #101d30;
+.noviq-app.free-dashboard-active.dark[data-free-page]:not(.pro-environment) > main {
+  background:
+    linear-gradient(110deg, #101d30 42%, #101d30df),
+    #101d30 url("/noviq-free-background.webp") right top / cover no-repeat;
+}
+
+.noviq-app.free-dashboard-active[data-free-page]:not(.pro-environment) > main > [data-page-scroll] {
+  background: transparent;
 }
 
 .free-today .today-next-card.ft-next-agenda {
