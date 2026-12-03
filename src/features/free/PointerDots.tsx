@@ -19,8 +19,9 @@ export function PointerDots({ dark = false, className = "free-pointer-dots" }: {
     let frame = 0;
     let visible = false;
     let opacity = 0;
-    let x = 0;
-    let y = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    let scrollPhase = 0;
 
     function draw() {
       frame = 0;
@@ -36,11 +37,14 @@ export function PointerDots({ dark = false, className = "free-pointer-dots" }: {
         return;
       }
 
+      const bounds = canvas!.getBoundingClientRect();
+      const x = pointerX - bounds.left;
+      const y = pointerY - bounds.top;
       context!.fillStyle = dark ? "#a6bdff" : "#345cff";
-      for (let row = Math.max(0, Math.floor((y - radius) / spacing)); row <= Math.floor(Math.min(height, y + radius) / spacing); row++) {
+      for (let row = Math.floor((y + scrollPhase - radius) / spacing); row <= Math.floor((y + scrollPhase + radius) / spacing); row++) {
         for (let column = Math.max(0, Math.floor((x - radius) / spacing)); column <= Math.floor(Math.min(width, x + radius) / spacing); column++) {
           const dotX = column * spacing + spacing / 2;
-          const dotY = row * spacing + spacing / 2;
+          const dotY = row * spacing + spacing / 2 - scrollPhase;
           const dx = dotX - x;
           const dy = dotY - y;
           const distance = Math.hypot(dx, dy);
@@ -73,11 +77,23 @@ export function PointerDots({ dark = false, className = "free-pointer-dots" }: {
 
     function move(event: PointerEvent) {
       if (event.pointerType === "touch" || reducedMotion.matches) return;
-      const bounds = canvas!.getBoundingClientRect();
-      x = event.clientX - bounds.left;
-      y = event.clientY - bounds.top;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
       visible = true;
       schedule();
+    }
+
+    function scroll(event: Event) {
+      const target = event.target;
+      if (target === document) {
+        scrollPhase = window.scrollY % spacing;
+      } else if (target instanceof Element && workspace!.contains(target)) {
+        scrollPhase = target.scrollTop % spacing;
+      } else {
+        return;
+      }
+
+      if (visible) schedule();
     }
 
     function hide() {
@@ -90,6 +106,7 @@ export function PointerDots({ dark = false, className = "free-pointer-dots" }: {
     workspace.addEventListener("pointermove", move, { passive: true });
     workspace.addEventListener("pointerleave", hide);
     window.addEventListener("blur", hide);
+    window.addEventListener("scroll", scroll, { capture: true, passive: true });
     reducedMotion.addEventListener("change", hide);
     resize();
 
@@ -99,6 +116,7 @@ export function PointerDots({ dark = false, className = "free-pointer-dots" }: {
       workspace.removeEventListener("pointermove", move);
       workspace.removeEventListener("pointerleave", hide);
       window.removeEventListener("blur", hide);
+      window.removeEventListener("scroll", scroll, true);
       reducedMotion.removeEventListener("change", hide);
     };
   }, [dark]);
