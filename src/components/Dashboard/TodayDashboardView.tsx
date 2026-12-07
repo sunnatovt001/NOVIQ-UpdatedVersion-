@@ -120,28 +120,7 @@ export const TodayDashboardView = ({
   const visibleTasks = tasks.slice(0, 4);
   const words=locale==='uz'?{next:'Keyingi qadamingiz shu yerdan boshlanadi',empty:'Aniq kun kichik rejadan boshlanadi.',saved:'Saqlangan vazifalaringiz shu yerda ko‘rinadi.',focus:'Fokus mashg‘ulotini boshlash',explore:'O‘qish maydoningiz imkoniyatlarini kengaytiring.',compare:'Rejalarni solishtirish',none:'Hali fokus mashg‘uloti qayd etilmagan.'}:locale==='ru'?{next:'Ваш следующий шаг начинается здесь',empty:'Ясный день начинается с небольшого плана.',saved:'Здесь появятся сохранённые задачи.',focus:'Начать фокус-сессию',explore:'Откройте больше возможностей для учёбы.',compare:'Сравнить планы',none:'Фокус-сессий пока нет.'}:{next:'Your next step starts here',empty:'A clear day starts with a small plan.',saved:'Your saved tasks will appear here.',focus:'Start a focus session',explore:'Explore a more connected study workspace.',compare:'Compare plans',none:'No focus sessions recorded yet.'};
 
-  return (
-    <div className={cn(freeDesign && 'free-today',"today-shell mx-auto w-full max-w-[1280px] space-y-5 pb-8 sm:space-y-6")}>
-      <header className="flex flex-col gap-4 px-1 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-sm font-semibold text-[var(--noviq-muted)]">{formatToday(locale)}</p>
-          <h1 className="mt-1 text-balance font-display text-3xl font-bold tracking-[-0.04em] text-[var(--noviq-text)] sm:text-4xl">
-            {t("today.greeting", { name: firstName })}
-          </h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--noviq-muted)] sm:text-base">
-            {t("today.intro")}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => onNavigate("planner")}
-          className="today-secondary-button inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl px-4 text-sm font-semibold"
-        >
-          {t("today.adjustPlan")}
-          <ArrowRight size={16} aria-hidden="true" />
-        </button>
-      </header>
-
+  const commandForm = (
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -167,12 +146,10 @@ export const TodayDashboardView = ({
           {t("today.go")}
         </button>
       </form>
+  );
 
-      {(statsUnavailable || tasksError || recentUnavailable) && <SyncNotice message={[statsUnavailable?t("today.statsUnavailable"):"",tasksError||"",recentUnavailable?t("today.recentUnavailable"):""].filter(Boolean).join(' ')} onRefresh={()=>{if(statsUnavailable)onRetryStatistics();if(tasksError)onRetryTasks();if(recentUnavailable)onRetryRecent();}}/>}
-
-      <div className="ft-grid grid gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.75fr)]">
-        <div className="space-y-5">
-          <section className={cn(freeDesign && nextTask && "ft-next-agenda", "today-next-card overflow-hidden rounded-[1.75rem] p-6 sm:p-8")}>
+  const nextAction = (
+          <div className={cn(freeDesign && "ft-next-agenda", "today-next-card overflow-hidden rounded-[1.75rem] p-6 sm:p-8")}>
             {freeDesign && <span className="ft-next-icon">{nextTask ? <Play size={20} aria-hidden="true" /> : <CalendarDays size={20} aria-hidden="true" />}</span>}
             <div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0">
@@ -213,18 +190,51 @@ export const TodayDashboardView = ({
                 <ArrowRight size={17} aria-hidden="true" />
               </button>
             </div>
-          </section>
+          </div>
+  );
+
+  return (
+    <div className={cn(freeDesign && 'free-today',"today-shell mx-auto w-full max-w-[1280px] space-y-5 pb-8 sm:space-y-6")}>
+      <header className={cn("flex flex-col gap-4 px-1 sm:flex-row sm:items-end sm:justify-between", freeDesign && "ft-dashboard-heading")}>
+        <div>
+          <p className="text-sm font-semibold text-[var(--noviq-muted)]">{formatToday(locale)}</p>
+          <h1 className="mt-1 text-balance font-display text-3xl font-bold tracking-[-0.04em] text-[var(--noviq-text)] sm:text-4xl">
+            {t("today.greeting", { name: firstName })}
+          </h1>
+          {!freeDesign && <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--noviq-muted)] sm:text-base">
+            {t("today.intro")}
+          </p>}
+        </div>
+        {freeDesign ? commandForm : <button
+          type="button"
+          onClick={() => onNavigate("planner")}
+          className="today-secondary-button inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl px-4 text-sm font-semibold"
+        >
+          {t("today.adjustPlan")}
+          <ArrowRight size={16} aria-hidden="true" />
+        </button>}
+      </header>
+
+      {!freeDesign && commandForm}
+
+      {(statsUnavailable || tasksError || recentUnavailable) && <SyncNotice message={[statsUnavailable?t("today.statsUnavailable"):"",tasksError||"",recentUnavailable?t("today.recentUnavailable"):""].filter(Boolean).join(' ')} onRefresh={()=>{if(statsUnavailable)onRetryStatistics();if(tasksError)onRetryTasks();if(recentUnavailable)onRetryRecent();}}/>}
+
+      <div className="ft-grid grid gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.75fr)]">
+        <div className="space-y-5">
+          {!freeDesign && nextAction}
 
           <section className="today-card rounded-[1.5rem] p-5 sm:p-6">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <h2 className="ft-plan-heading text-lg font-bold text-[var(--noviq-text)]">{freeDesign && <ListTodo size={19} aria-hidden="true" />}{t("today.planTitle")}</h2>
-                <p className="mt-1 text-sm text-[var(--noviq-muted)]">{t("today.planSubtitle")}</p>
+                {!freeDesign && <p className="mt-1 text-sm text-[var(--noviq-muted)]">{t("today.planSubtitle")}</p>}
               </div>
               <span className="rounded-lg bg-[var(--noviq-soft)] px-3 py-1.5 text-sm font-semibold text-[var(--noviq-accent-hover)]">
                 {freeDesign && !tasksLoading && !tasksError && tasks.length===0 ? (locale==='uz'?'0 vazifa':locale==='ru'?'0 задач':'0 tasks') : taskCompletionLabel}
               </span>
             </div>
+
+            {freeDesign && (nextTask || (!tasksLoading && !tasksError && tasks.length === 0)) && nextAction}
 
             <div className="mt-5 divide-y divide-[var(--noviq-border)]">
               {tasksLoading && !visibleTasks.length ? (
@@ -262,7 +272,6 @@ export const TodayDashboardView = ({
                   {freeDesign&&<CalendarDays size={43} aria-hidden="true"/>}
                   <p className="text-sm font-semibold text-[var(--noviq-text)]">{freeDesign ? words.empty : t("today.noMission")}</p>
                   <p className="mt-1 text-sm text-[var(--noviq-muted)]">{freeDesign ? words.saved : t("today.createSteps")}</p>
-                  {freeDesign&&<button type="button" className="today-secondary-button" onClick={()=>onNavigate('planner')}>{t('nav.planner')}<ArrowRight size={15}/></button>}
                 </div>
               )}
             </div>
@@ -338,7 +347,11 @@ export const TodayDashboardView = ({
             </button>
           </section>
 
-          <section className="today-card rounded-[1.5rem] p-5 sm:p-6">
+          {freeDesign ? <button type="button" className="today-card ft-tutor-link text-left" onClick={() => onNavigate("tutor")}>
+            <Brain size={22} aria-hidden="true" />
+            <span className="flex-1 font-semibold">{t("today.askTutor")}</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </button> : <section className="today-card rounded-[1.5rem] p-5 sm:p-6">
             <h2 className="text-lg font-bold text-[var(--noviq-text)]">{t("today.quickTools")}</h2>
             <div className="mt-4 grid grid-cols-2 gap-3">
               <button type="button" onClick={() => onNavigate("tutor")} className="today-tool-button">
@@ -349,9 +362,8 @@ export const TodayDashboardView = ({
                 <BookOpen size={19} aria-hidden="true" />
                 {t("today.addNote")}
               </button>
-              {freeDesign&&<><button type="button" onClick={()=>onNavigate('planner')} className="today-tool-button"><CalendarDays size={19}/>{t('nav.planner')}</button><button type="button" onClick={()=>onNavigate('flashcards')} className="today-tool-button"><Layers3 size={19}/>{t('today.flashcards')}</button></>}
             </div>
-          </section>
+          </section>}
 
           <section className="today-card rounded-[1.5rem] p-5 sm:p-6">
             <div className="flex items-center justify-between text-sm">
