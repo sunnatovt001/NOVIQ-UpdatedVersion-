@@ -633,7 +633,6 @@ export const Layout: React.FC<{
             />
             <h1 className={cn("font-display text-3xl font-black tracking-tighter text-[#111827]", isSidebarCollapsed && "lg:hidden")}>
               Noviq
-              {activeTab==='dashboard'&&<span className="ft-free-badge">FREE</span>}
             </h1>
           </button>
 
