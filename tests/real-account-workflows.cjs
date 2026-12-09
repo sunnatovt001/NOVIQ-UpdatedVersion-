@@ -22,8 +22,12 @@ vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/features/planner/smar
  await sp.getByLabel('What do you need to work on?',{exact:true}).fill('Recovery verification assignment');
  const form=sp.locator('form').filter({has:page.locator('input[maxlength="180"]')});
  await form.getByRole('button',{name:'Add task',exact:true}).click();
- await page.waitForTimeout(1000);
- assert.ok((await api('stats')).records[`users/${uid}/planner/smart-v2`].tasks.some(t=>t.title==='Recovery verification assignment'));
+ for (let attempt = 0; ; attempt++) {
+   const saved = (await api('stats')).records[`users/${uid}/planner/smart-v2`];
+   if (saved.tasks.some(task => task.title === 'Recovery verification assignment')) break;
+   assert.ok(attempt < 50, 'Assignment did not reach persistent storage');
+   await page.waitForTimeout(200);
+ }
  await page.reload();await sp.locator('.sp-rail-task').filter({hasText:'Recovery verification assignment'}).waitFor();
  console.log('PASS task creation persists through reload without replacing existing tasks');
  await page.goto(base+'#/notes');const notes=page.locator('.liquid-library');await notes.waitFor();await notes.getByRole('button',{name:'Cell structure',exact:false}).first().click();
