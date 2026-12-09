@@ -96,24 +96,23 @@ const getAiFailureDetails = (error) => {
     error?.message || error || "AI service failed to answer.",
   ).slice(0, 500);
   const lower = message.toLowerCase();
+  const status = Number(/^Gemini HTTP (\d{3}):/.exec(message)?.[1]);
   let reason = "AI_PROVIDER_UNAVAILABLE";
 
   if (
     lower.includes("quota") ||
-    lower.includes("rate") ||
-    lower.includes("429")
+    /\brate[ _-]?limit/.test(lower) ||
+    status === 429
   ) {
     reason = "AI_QUOTA_OR_RATE_LIMIT";
   } else if (
     lower.includes("api key") ||
     lower.includes("permission") ||
-    lower.includes("403") || lower.includes("401") || lower.includes("unauthenticated")
+    status === 403 || status === 401 || lower.includes("unauthenticated")
   ) {
     reason = "AI_KEY_OR_PERMISSION";
   } else if (
-    lower.includes("model") ||
-    lower.includes("not found") ||
-    lower.includes("404")
+    status === 404 || /model.*(?:not found|not supported|unavailable)/.test(lower)
   ) {
     reason = "AI_MODEL_UNAVAILABLE";
   } else if (
@@ -124,13 +123,14 @@ const getAiFailureDetails = (error) => {
     reason = "AI_UNSUPPORTED_FILE";
   } else if (
     lower.includes("invalid") ||
-    lower.includes("400") ||
+    status === 400 ||
     lower.includes("bad request")
   ) {
     reason = "AI_REQUEST_REJECTED";
   }
 
-  if (/timeout|timed out|aborted/i.test(message)) reason = "AI_TIMEOUT";
+  if (status >= 500) reason = "AI_PROVIDER_UNAVAILABLE";
+  if (!status && /timeout|timed out|aborted/i.test(message)) reason = "AI_TIMEOUT";
   if (message.includes("EMPTY_AI_RESPONSE")) reason = "AI_EMPTY_RESPONSE";
 
   return { reason, message: GEMINI_API_KEY ? message.replaceAll(GEMINI_API_KEY, "[redacted]") : message };

@@ -34,3 +34,17 @@ test('Planner never retries unrelated rejection, quota, credentials or uncertain
     assert.equal(calls,1);
   }
 });
+
+test('generateContent errors are classified by failure, including retryable server errors', () => {
+  const provider = createProvider({apiKey:'fixture', HttpsError:Error});
+  for (const [message, expected] of [
+    ['Gemini HTTP 404: model not found for generateContent', 'AI_MODEL_UNAVAILABLE'],
+    ['Gemini HTTP 403: generateContent permission denied', 'AI_KEY_OR_PERMISSION'],
+    ['Gemini HTTP 400: invalid argument for generateContent', 'AI_REQUEST_REJECTED'],
+    ['Gemini HTTP 429: rate limit exceeded', 'AI_QUOTA_OR_RATE_LIMIT'],
+    ['Gemini HTTP 503: model overloaded during generateContent', 'AI_PROVIDER_UNAVAILABLE'],
+    ['Operation timed out', 'AI_TIMEOUT'],
+  ]) {
+    assert.equal(provider.getAiFailureDetails(new Error(message)).reason, expected);
+  }
+});
