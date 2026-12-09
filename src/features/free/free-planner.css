@@ -11,3 +11,73 @@
 @media(max-width:900px){.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) [data-page-scroll]{padding:14px 16px 100px}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-calendar-workspace{grid-template-columns:1fr}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-task-rail{border-right:0;border-bottom:1px solid #dfe7f3}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-rail-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-rail-empty{grid-column:1/-1;flex-direction:row;padding:15px 6px;gap:12px;text-align:left}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-rail-empty svg{height:27px;width:27px;flex-shrink:0}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-rail-progress{display:none}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-task-rail>header{padding:14px 16px 8px}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-rail-groups{padding-bottom:9px}}
 @media(max-width:600px){.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) [data-page-scroll]{padding:12px 13px 110px}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-header h1{font-size:28px}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-header p{font-size:12px}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-header-actions{gap:6px;justify-content:start;flex-wrap:wrap}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-button{min-height:44px;padding:8px 10px;font-size:11px}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-save-strip{flex-wrap:wrap;gap:5px 12px;padding:9px 12px}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-calendar-toolbar{padding:15px 12px 10px;flex-direction:column;align-items:start}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-calendar-toolbar>.sp-actions{flex-wrap:wrap}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-calendar-options{padding:0 12px 12px;flex-wrap:wrap}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-calendar-workspace{overflow:hidden}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-date-picker{max-width:132px}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-segmented button,.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-icon{min-height:44px}.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-rail-add{min-height:44px}}
 .noviq-app.free-dashboard-active[data-free-page=planner] .fp-rail-search{flex-direction:row;margin:0 14px 12px;gap:9px}.noviq-app.free-dashboard-active[data-free-page=planner] .fp-rail-search svg{flex-shrink:0}.noviq-app.free-dashboard-active[data-free-page=planner] .fp-rail-search input{height:23px;min-height:23px}
+
+/* Exam-first study timetable, isolated from the Pro workspace and setup flow. */
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable{
+  --study-surface:#f9f8f7;--study-ink:#10182d;--study-line:#dce0e9;--study-blue:#1246df;
+  color:var(--study-ink);
+}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-header{flex-direction:row;align-items:center;flex-wrap:wrap;padding:12px 0 16px}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-header h1{font-size:clamp(30px,3.2vw,49px);font-weight:780;letter-spacing:-.04em}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-header-actions{justify-content:start;flex-shrink:1}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-header-actions .sp-primary{background:transparent;border-color:var(--study-blue);color:var(--study-blue)}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-save-strip{border:0;background:transparent;min-height:0;padding:0 0 8px;margin:0;flex-wrap:wrap}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-save-strip .sp-text{min-height:28px}
+.sp-study-goal{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;padding:14px 18px;border:1px solid var(--study-line);border-radius:10px;background:var(--study-surface);margin-bottom:18px}
+.sp-study-goal svg{color:var(--study-blue);flex:none}
+.sp-study-goal strong{font-size:clamp(16px,2vw,22px);font-weight:750;overflow-wrap:anywhere}
+.sp-study-goal span{color:var(--sp-muted);overflow-wrap:anywhere}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-workspace{grid-template-columns:minmax(0,1fr) minmax(225px,25%);gap:0;align-items:start;background:var(--study-surface);border:1px solid var(--study-line);border-radius:10px;overflow:visible}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-surface{background:transparent;border-right:1px solid var(--study-line)}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-toolbar h2{color:var(--study-ink);font-weight:750;font-size:clamp(17px,1.8vw,22px)}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable :is(.sp-calendar-head,.sp-time-ruler,.sp-all-day){background:var(--study-surface)}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-head>button{min-height:62px;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.35}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-head>button small{display:block;font-size:10px;font-weight:500}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-head>button.sp-is-today:before{display:none}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-head>button[aria-pressed=true]{color:var(--study-blue);background:color-mix(in srgb,var(--study-blue) 9%,var(--study-surface));box-shadow:inset 0 -2px var(--study-blue)}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-time-day.sp-study-selected{background:color-mix(in srgb,var(--study-blue) 6%,var(--study-surface))}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-timed-event{border-left:3px solid var(--subject-color);border-radius:6px;background:color-mix(in srgb,var(--subject-color) 13%,var(--study-surface));}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-event-body>strong{font-size:11px;font-weight:700;color:var(--study-ink)}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-event-body>span{color:var(--sp-text)}
+.sp-study-day{min-width:0;padding:24px 18px}
+.sp-study-day h2{font-size:clamp(18px,2vw,25px);line-height:1.25;font-weight:750;letter-spacing:-.028em}
+.sp-study-list{list-style:none;padding:0;margin:12px 0 16px}
+.sp-study-list li{display:grid;grid-template-columns:24px minmax(0,1fr) 26px;align-items:center;gap:9px;border-bottom:1px solid var(--study-line);padding:10px 0}
+.sp-study-index{font-size:12px;font-weight:700;background:var(--sp-soft);border-radius:6px;text-align:center;padding:2px 0}
+.sp-study-task-name{text-align:start;min-width:0;min-height:42px;overflow-wrap:anywhere}
+.sp-study-task-name strong,.sp-study-task-name small{display:block}
+.sp-study-task-name small,.sp-study-empty{color:var(--sp-muted);font-size:12px}
+.sp-study-empty{margin-top:12px}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-day .sp-task-check{margin:0;min-height:26px;width:26px;border-color:var(--sp-muted)}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-day .sp-task-check[aria-checked=true]{background:var(--study-blue);border-color:var(--study-blue)}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-day .sp-study-start{width:100%;background:var(--study-blue);border-color:var(--study-blue)}
+.sp-study-backlog{margin:18px 0;border:1px solid var(--study-line);border-radius:10px;background:var(--study-surface)}
+.sp-study-backlog>summary{cursor:pointer;font-weight:700;padding:10px 15px;min-height:44px}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-backlog .sp-task-rail{border:0;border-radius:10px}
+.noviq-app.free-dashboard-active.dark[data-free-page=planner]:not(.pro-environment) .sp-study-timetable{--study-surface:#15253b;--study-ink:#edf3ff;--study-line:#334660;--study-blue:#89a4ff}
+.noviq-app.free-dashboard-active.dark[data-free-page=planner]:not(.pro-environment) .sp-study-day .sp-study-start,.noviq-app.free-dashboard-active.dark[data-free-page=planner]:not(.pro-environment) .sp-study-day .sp-task-check[aria-checked=true]{background:#2252dd;border-color:#2252dd;color:white}
+@media(max-width:1120px){
+  .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-workspace{grid-template-columns:minmax(0,1fr)}
+  .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-surface{border-right:0;border-bottom:1px solid var(--study-line)}
+}
+@media(max-width:700px){
+  .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-timetable{display:none}
+  .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-mobile-agenda{display:block}
+  .sp-study-day{padding:16px 13px}
+}
+.noviq-app[data-free-page=planner]:not(.pro-environment) [data-page-scroll]:has(.sp-study-timetable){
+  background:#faf9f8!important;
+}
+.noviq-app.dark[data-free-page=planner]:not(.pro-environment) [data-page-scroll]:has(.sp-study-timetable){
+  background:#101d30!important;
+}
+.sp-study-ai{margin-top:16px}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-toolbar{padding-top:12px;padding-bottom:8px;min-height:52px}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-toolbar .sp-actions{gap:5px}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-options{padding-bottom:8px}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-head>button small{color:inherit}
+@media(max-width:700px){
+  .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-header{padding-top:4px;padding-bottom:9px}
+  .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-save-strip{gap:3px 10px}
+  .sp-study-goal{margin-bottom:12px;padding:10px 13px;gap:4px 12px}
+}
