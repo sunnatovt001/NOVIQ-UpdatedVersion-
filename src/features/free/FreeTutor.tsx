@@ -43,7 +43,7 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
         addFiles(event.dataTransfer.files);
       }}
     >
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-2 text-[#111827] xl:hidden">
+      <div className="ftu-mobile-controls flex shrink-0 items-center justify-between gap-2 border-b px-3 py-2 xl:hidden">
         <button type="button" aria-expanded={historyOpen} aria-haspopup="dialog" onClick={() => setHistoryOpen(true)} className="flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-white/10">
           <MessageSquare size={18} /> {t("tutor.chats")}
         </button>
@@ -80,13 +80,13 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
           <div>
             <h2 className="font-display text-base font-bold text-white sm:text-xl">Saidamin</h2>
             <p className="hidden text-[10px] font-black uppercase tracking-widest text-cyan-300 sm:block">
-              {t("tutor.coaching")}
+              NOVIQ Tutor
             </p>
           </div>
         </div>
-        <div className="flex max-w-full items-center gap-2 overflow-x-auto">
+        <div className="ftu-chat-controls flex max-w-full flex-wrap items-center gap-2">
           <div className="shrink-0 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-black uppercase tracking-widest text-slate-300">
-            {localProvider ? "Saidamin AI" : activePro ? "Pro AI" : t("tutor.freeRemaining").replace("{count}", String(remainingTutorMessages))}
+            {localProvider ? "Saidamin AI" : activePro ? "Pro AI" : t("tutor.freeMessageCount").replace("{count}", String(remainingTutorMessages))}
           </div>
           <span className="shrink-0 rounded-xl border border-white/10 px-3 py-2 text-xs text-slate-300" role="status">
             {locale === 'uz' ? 'Javob tili: avtomatik' : locale === 'ru' ? 'Язык ответа: автоматически' : 'Reply language: automatic'}
@@ -99,6 +99,7 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
               autoSpeak ? "border-blue-500/20 bg-blue-600/20 text-blue-300" : "border-white/10 bg-white/5 text-slate-500"
             )}
             aria-label={t("tutor.voiceToggle")}
+            aria-pressed={autoSpeak}
           >
             {autoSpeak ? <Volume2 size={20} /> : <VolumeX size={20} />}
           </button>
@@ -117,14 +118,14 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
       {historyError && <div role="alert" className="z-10 shrink-0 bg-amber-50 p-3 text-sm text-amber-900 xl:hidden">{historyError} <button onClick={chat.retry} className="underline">{t("tutor.retryHistory")}</button></div>}
       <TutorSaveStatus message={chat.saveError} retry={chat.retrySaving} />
         {messages.map((message) => (
-          <div key={message.id} className={cn("flex gap-2.5 sm:gap-3", message.role === "user" && "flex-row-reverse")}>
+          <div key={message.id} className={cn("ftu-turn flex gap-2.5 sm:gap-3", message.role === "user" && "flex-row-reverse")}>
             <Avatar
               src={message.role === "assistant" ? ASSISTANT_AVATAR : userAvatar}
               alt={message.role === "assistant" ? "Saidamin" : "You"}
             />
             <div
               className={cn(
-                "min-w-0 max-w-[calc(100%-3.25rem)] break-words rounded-2xl p-3 text-sm leading-relaxed sm:p-4 sm:text-base",
+                "ftu-message min-w-0 max-w-[calc(100%-3.25rem)] break-words rounded-2xl p-3 text-sm leading-relaxed sm:p-4 sm:text-base",
                 message.role === "assistant"
                   ? "border border-white/10 bg-white/[0.04] text-slate-200"
                   : "chat-user-message bg-blue-600 text-white shadow-xl shadow-blue-600/20"
@@ -149,6 +150,7 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
               )}
               <ReactMarkdown
                 components={{
+                  blockquote: ({ children }) => <blockquote className="ftu-example">{children}</blockquote>,
                   p: ({ children }) => <p className="mb-4 last:mb-0">{children}</p>,
                   ul: ({ children }) => <ul className="mb-4 list-disc pl-4">{children}</ul>,
                   ol: ({ children }) => <ol className="mb-4 list-decimal pl-4">{children}</ol>,
@@ -185,7 +187,7 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
                   {attachedFiles.map((file) => (
                     <div
                       key={file.id}
-                      className="flex max-w-full items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.05] p-2 pr-3 text-xs font-bold text-white"
+                      className="ftu-attachment flex max-w-full items-center gap-2 rounded-2xl border p-2 pr-3 text-xs font-bold"
                     >
                       {file.previewUrl ? (
                         <img src={file.previewUrl} alt={file.name} className="h-9 w-9 rounded-xl object-cover" />
@@ -210,7 +212,7 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
               )}
 
               {uploadError && (
-                <div className="flex items-center gap-2 rounded-2xl border border-amber-400/20 bg-amber-400/10 px-4 py-3 text-sm font-semibold text-amber-200">
+                <div role="alert" className="flex items-center gap-2 rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm font-semibold text-[var(--ftu-ink)]">
                   <AlertCircle size={16} />
                   {uploadError}
                 </div>
@@ -236,7 +238,7 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
       </div>
 
       <div className="ftu-compose-wrap mt-auto shrink-0 border-t border-white/10 bg-white/[0.02] p-3 sm:p-4">
-        {!isTyping&&!input.trim()&&<div className="ftu-prompts">{(locale==='uz'?['Sodda qilib tushuntir','Mashq savolini ber','Javobimni tekshir']:locale==='ru'?['Объясни проще','Дай вопрос для практики','Проверь мой ответ']:['Explain simply','Give me a practice question','Check my answer']).map(prompt=><button type="button" key={prompt} onClick={()=>setInput(prompt)}>{prompt}</button>)}</div>}
+        {messages.every(message => message.id === "intro") && !isTyping && !input.trim() && <div className="ftu-prompts">{(locale==='uz'?['Sodda qilib tushuntir','Mashq savolini ber','Javobimni tekshir']:locale==='ru'?['Объясни проще','Дай вопрос для практики','Проверь мой ответ']:['Explain simply','Give me a practice question','Check my answer']).map(prompt=><button type="button" key={prompt} onClick={()=>setInput(prompt)}>{prompt}</button>)}</div>}
 
         <div className="tutor-composer rounded-2xl border border-white/10 bg-white/5 p-2 transition-colors focus-within:border-slate-400">
           <textarea
@@ -254,14 +256,14 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
             className="CustomScrollbar max-h-36 min-h-12 w-full resize-none bg-transparent px-3 py-3 text-sm text-white outline-none placeholder:text-slate-600 sm:text-base"
           />
           <div className="flex items-center justify-between gap-2 border-t border-white/10 px-1 pt-2">
-            <div className="flex items-center gap-1">
+            <div className="ftu-compose-tools flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-slate-400 transition hover:bg-white/5 hover:text-white"
               >
                 <Paperclip size={18} />
-                 <span className="sr-only sm:not-sr-only">{t("tutor.uploadFile")}</span>
+                 <span className="sr-only">{t("tutor.uploadFile")}</span>
               </button>
               <button
                 type="button"
@@ -269,7 +271,7 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
                 className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-slate-400 transition hover:bg-white/5 hover:text-white"
               >
                 <ImageIcon size={18} />
-                 <span className="sr-only sm:not-sr-only">{t("tutor.uploadImage")}</span>
+                 <span className="sr-only">{t("tutor.uploadImage")}</span>
               </button>
               <button
                 type="button"
@@ -283,7 +285,7 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
                 )}
               >
                 {voiceMessage.recording ? <MicOff size={18} /> : <Mic size={18} />}
-                 <span className="sr-only sm:not-sr-only">{voiceMessage.recording ? "Stop" : t("tutor.voice")}</span>
+                 <span className="sr-only">{voiceMessage.recording ? "Stop" : t("tutor.voice")}</span>
               </button>
             </div>
 

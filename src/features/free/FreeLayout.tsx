@@ -740,14 +740,19 @@ export const Layout: React.FC<{
         <div className="app-main-surface pointer-events-none absolute inset-0 rounded-[2rem] border border-[#E5E7EB] bg-white/45" />
         {activeTab === "dashboard" && <div className="ft-toolbar relative z-[300] hidden h-14 shrink-0 items-center justify-between px-10 lg:flex xl:px-14"><div className="ft-toolbar-location"><LayoutDashboard size={18} aria-hidden="true"/><span><small>{t("shell.workspace")}</small><strong>Dashboard</strong></span></div><div className="flex items-center gap-3"><XpIndicator/><HeaderLanguagePicker/>{renderThemeToggleButton()}<div className="relative"><button type="button" className="theme-toggle flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E5E7EB] bg-white" aria-label={t('shell.notifications')} data-notification-trigger aria-expanded={notificationsOpen} onClick={()=>setNotificationsOpen(current=>!current)}><Bell size={18}/></button>{notificationDropdown}</div></div></div>}
         {activeTab !== "dashboard" && <header className={cn("relative z-[300] hidden shrink-0 items-center justify-between lg:flex", activeTab === "tutor" ? "h-20 px-5" : "h-28 px-10 xl:px-14")}>
-          <div className="space-y-1">
+          {activeTab === "tutor" && isFreeWorkspace ? (
+            <div className="ftu-page-title">
+              <h1>{t("tutor.pageTitle")}</h1>
+              <p>{t("tutor.pageDescription")}</p>
+            </div>
+          ) : <div className="space-y-1">
             <h2 className="group flex items-center gap-3 text-3xl font-bold leading-none tracking-tight text-[#111827]">
                 {t("shell.greeting")}, {firstName}
             </h2>
             <p className="text-sm font-medium tracking-wide text-[#6B7280]">
                {t("shell.readyPrefix")} <span className="font-bold text-[var(--noviq-accent)]">{t("shell.ready")}</span>
             </p>
-          </div>
+          </div>}
 
           <div className="flex items-center gap-8">
             <div className="flex items-center gap-5 translate-y-1">

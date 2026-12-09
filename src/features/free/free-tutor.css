@@ -1,13 +1,310 @@
-.noviq-app[data-free-page=tutor]>main>header{height:68px;padding:10px 25px}.noviq-app[data-free-page=tutor]>main>header h2{font-size:19px}.noviq-app[data-free-page=tutor]>main>header>div:first-child>p,.noviq-app[data-free-page=tutor]>main>header .text-right,.noviq-app[data-free-page=tutor]>main>header .w-px{display:none}.noviq-app[data-free-page=tutor] [data-page-scroll]{padding:8px 20px 20px;background:#f8faff}.noviq-app[data-free-page=tutor] .app-content-surface{display:none}
-.noviq-app .free-tutor-workspace{border:0;border-radius:0;box-shadow:none;background:transparent;gap:12px;color:#192640;--ftu-ink:#192640;--ftu-muted:#60718e;--ftu-panel:#fff;--ftu-soft:#f5f8ff;--ftu-line:#dfe7f3}
-.free-tutor-workspace ::selection{background:#cfddff;color:#192640}.free-tutor-workspace :is(button,input,textarea,select):focus-visible{outline:3px solid #5988ff;outline-offset:3px}.free-tutor-workspace :is(input,textarea){caret-color:#345cff}.free-tutor-workspace button{transition:background-color 160ms;min-height:38px}
-.noviq-app .free-tutor-workspace>aside{border:1px solid var(--ftu-line);border-radius:14px;background:var(--ftu-panel)!important;width:235px;overflow:hidden}.noviq-app .free-tutor-workspace>div.relative{background:var(--ftu-panel)!important;border:1px solid var(--ftu-line);border-radius:14px;backdrop-filter:none;box-shadow:none;color:var(--ftu-ink)}
-.free-tutor-workspace>aside nav{background:transparent;height:100%;font-size:12px}.free-tutor-workspace>aside nav>div:first-child{padding:18px 14px 12px}.free-tutor-workspace>aside h2{font-size:15px;font-weight:650;color:var(--ftu-ink)}.free-tutor-workspace>aside p{font-size:11px;line-height:1.6;color:var(--ftu-muted)}.free-tutor-workspace>aside input{background:var(--ftu-panel);border-color:var(--ftu-line);border-radius:9px;min-height:42px;font-size:12px;color:var(--ftu-ink)}.free-tutor-workspace>aside button{border-radius:9px;font-size:12px;min-height:42px}.free-tutor-workspace>aside button.bg-blue-600{background:#345cff;color:white;box-shadow:none}.free-tutor-workspace>aside [data-conversation-id]{padding:11px 10px;border-radius:9px;color:var(--ftu-muted);line-height:1.6}.free-tutor-workspace>aside [data-conversation-id][aria-current=true]{background:#eef3ff;color:#345cff;box-shadow:none}
-.noviq-app .free-tutor-workspace .ftu-chat-header{padding:17px 20px;background:var(--ftu-panel)!important;border-color:var(--ftu-line);gap:13px;min-height:83px}.free-tutor-workspace .ftu-chat-header h2{font-family:inherit;font-size:20px;font-weight:700;color:var(--ftu-ink);letter-spacing:-.02em}.free-tutor-workspace .ftu-chat-header>div:first-child{gap:12px}.free-tutor-workspace .ftu-chat-header>div:first-child>div:last-child>p{font-size:10px;letter-spacing:.02em;text-transform:none;color:var(--ftu-muted);font-weight:500;margin-top:3px}.free-tutor-workspace .ftu-chat-header>div:last-child>div{background:var(--ftu-soft);border:1px solid var(--ftu-line);color:var(--ftu-muted);font-size:9px;letter-spacing:0;font-weight:600;padding:6px 9px}.free-tutor-workspace .ftu-chat-header>div:last-child>span{font-size:10px;color:var(--ftu-muted);border-color:var(--ftu-line);border-radius:9px}.free-tutor-workspace .ftu-chat-header button{border-color:var(--ftu-line);color:var(--ftu-muted);background:var(--ftu-panel);border-radius:9px;min-height:40px}.free-tutor-workspace .ftu-chat-header img{box-shadow:none}
-.noviq-app .free-tutor-workspace .tutor-messages{padding:24px 28px;scrollbar-width:thin;scrollbar-color:#c8d5ec transparent;overscroll-behavior:contain;color:var(--ftu-ink)}.free-tutor-workspace .tutor-messages>div.flex:not([role=alert]){margin-top:20px;gap:12px}.free-tutor-workspace .tutor-messages>div.flex:first-child{margin-top:0}.noviq-app .free-tutor-workspace .tutor-messages>div.flex>div:last-child{max-width:min(82%,760px);border-radius:14px;padding:15px 18px;font-size:14px;line-height:1.8;box-shadow:none;border:1px solid var(--ftu-line);background:var(--ftu-soft);color:var(--ftu-ink)}.noviq-app .free-tutor-workspace .tutor-messages .chat-user-message{background:#345cff!important;color:white!important;border-color:#345cff!important;border-radius:14px 14px 4px 14px!important;box-shadow:none!important}.free-tutor-workspace .tutor-messages strong{color:inherit}.free-tutor-workspace .tutor-messages pre{max-width:100%;overflow:auto}.free-tutor-workspace .tutor-messages p{overflow-wrap:anywhere}.free-tutor-workspace .tutor-messages img{box-shadow:none}.free-tutor-workspace .tutor-messages .flex-row-reverse>div:first-child{display:none}
-.noviq-app .free-tutor-workspace .ftu-compose-wrap{border:0;background:var(--ftu-panel)!important;padding:12px 20px 14px}.ftu-prompts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 11px}.ftu-prompts button{padding:8px 12px;min-height:38px;border:1px solid var(--ftu-line);border-radius:9px;background:var(--ftu-panel);color:var(--ftu-ink);font-size:11px;line-height:1.5}.ftu-prompts button:hover{background:var(--ftu-soft)}
-.noviq-app .free-tutor-workspace .tutor-composer{border:1px solid #ccd9ee;background:var(--ftu-panel)!important;border-radius:14px;padding:8px;box-shadow:none}.free-tutor-workspace .tutor-composer:focus-within{border-color:#83a2ff;box-shadow:0 0 0 2px #345cff12}.noviq-app .free-tutor-workspace .tutor-composer textarea{color:var(--ftu-ink);font-size:14px;line-height:1.7;padding:9px 10px;min-height:50px;max-height:130px}.free-tutor-workspace .tutor-composer textarea::placeholder{color:#7588a7}.free-tutor-workspace .tutor-composer>div{border-color:var(--ftu-line)}.free-tutor-workspace .tutor-composer button{font-size:11px;font-weight:600;color:var(--ftu-muted);border-radius:9px;min-height:40px}.noviq-app .free-tutor-workspace .tutor-composer button.bg-blue-600{background:#345cff;color:white;box-shadow:none;min-height:42px;padding:8px 16px}.free-tutor-workspace .ftu-compose-wrap>p{font-size:10px;color:var(--ftu-muted);line-height:1.7}.free-tutor-workspace [role=alert]{line-height:1.7}
-.noviq-app.dark .free-tutor-workspace{--ftu-ink:#edf3ff;--ftu-muted:#b5c3dc;--ftu-panel:#15253b;--ftu-soft:#203655;--ftu-line:#334660}.noviq-app.dark[data-free-page=tutor] [data-page-scroll]{background:#101d30}.dark .free-tutor-workspace>aside [data-conversation-id][aria-current=true]{background:#24436e;color:#bcd0ff}.dark .free-tutor-workspace .tutor-composer{border-color:#4b648c}.dark .free-tutor-workspace .tutor-messages .chat-user-message{color:white}.dark .free-tutor-workspace>aside nav{color:#edf3ff}
-@media(max-width:1279px){.noviq-app .free-tutor-workspace .ftu-chat-header{padding:12px 16px;min-height:75px}.noviq-app .free-tutor-workspace .tutor-messages{padding:20px}.free-tutor-workspace .ftu-chat-header>div:last-child{flex-wrap:wrap}.noviq-app .free-tutor-workspace .ftu-compose-wrap{padding:10px 16px 14px}}
-@media(max-width:650px){.noviq-app[data-free-page=tutor] [data-page-scroll]{padding:8px 8px 12px}.noviq-app .free-tutor-workspace{gap:0}.noviq-app .free-tutor-workspace>div.relative{border-radius:12px}.noviq-app .free-tutor-workspace .ftu-chat-header{gap:8px;padding:10px 12px}.free-tutor-workspace .ftu-chat-header h2{font-size:17px}.free-tutor-workspace .ftu-chat-header>div:last-child>div{font-size:9px;padding:5px 7px}.free-tutor-workspace .ftu-chat-header>div:last-child>span{font-size:9px;padding:5px 7px}.noviq-app .free-tutor-workspace .tutor-messages{padding:15px 12px}.noviq-app .free-tutor-workspace .tutor-messages>div.flex>div:last-child{padding:12px;max-width:calc(100% - 43px);font-size:13px}.noviq-app .free-tutor-workspace .ftu-compose-wrap{padding:9px}.ftu-prompts{gap:5px;justify-content:start;flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}.ftu-prompts button{font-size:10px;white-space:nowrap;flex-shrink:0;min-height:36px;padding:7px 9px}.free-tutor-workspace .tutor-composer button{min-height:44px;padding:8px}.noviq-app .free-tutor-workspace .tutor-composer textarea{font-size:13px;min-height:44px}.free-tutor-workspace .tutor-composer button.bg-blue-600{min-height:44px;padding:8px 13px}}
-@media(prefers-reduced-motion:reduce){.free-tutor-workspace *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Liquid Hybrid: keep the shell wallpaper visible and reading surfaces steady. */
+.noviq-app[data-free-page="tutor"]:not(.pro-environment) {
+  --ftu-ink: #13203b;
+  --ftu-muted: #465c7e;
+  --ftu-pane: #fcfdff;
+  --ftu-glass: rgb(237 245 255 / 82%);
+  --ftu-header: #f1f6fe;
+  --ftu-edge: #d2ddf0;
+  --ftu-rim: #fff;
+  --ftu-soft: #edf3ff;
+  --ftu-accent: #244adf;
+  --ftu-action: #244adf;
+  --ftu-bubble: #dae7fc;
+  --ftu-tool-hover: #dce8fd;
+}
+.noviq-app.dark[data-free-page="tutor"]:not(.pro-environment) {
+  --ftu-ink: #edf3ff;
+  --ftu-muted: #b7c7e0;
+  --ftu-pane: #142237;
+  --ftu-glass: rgb(24 42 66 / 92%);
+  --ftu-header: #1b2b44;
+  --ftu-edge: #354c70;
+  --ftu-rim: #53698b;
+  --ftu-soft: #20334f;
+  --ftu-accent: #a6bdff;
+  --ftu-action: #3158e6;
+  --ftu-bubble: #243e67;
+  --ftu-tool-hover: #2b476e;
+}
+.noviq-app[data-free-page="tutor"]:not(.pro-environment) > main > header {
+  min-height: 104px;
+  height: auto;
+  padding: 18px 26px 15px 32px;
+  align-items: flex-start;
+}
+.ftu-page-title h1 {
+  color: var(--ftu-ink);
+  font-size: clamp(32px, 2.65vw, 42px);
+  line-height: 1.12;
+  font-weight: 760;
+  letter-spacing: -.038em;
+}
+.ftu-page-title p {
+  margin-top: 5px;
+  color: var(--ftu-muted);
+  font-size: 15px;
+}
+.noviq-app[data-free-page="tutor"]:not(.pro-environment) [data-page-scroll] {
+  padding: 8px 26px 24px;
+  background: transparent !important;
+}
+.noviq-app[data-free-page="tutor"] .app-content-surface { display: none; }
+.noviq-app[data-free-page="tutor"]:not(.pro-environment) > main { min-height: 0; }
+
+.noviq-app .free-tutor-workspace {
+  gap: 0;
+  color: var(--ftu-ink);
+  border: 1px solid var(--ftu-rim);
+  border-radius: 22px;
+  background: transparent;
+  box-shadow: 0 12px 32px -18px rgb(26 63 116 / 34%);
+}
+.free-tutor-workspace :is(button,input,textarea,select):focus-visible {
+  outline: 2px solid var(--ftu-accent);
+  outline-offset: 2px;
+}
+.noviq-app .free-tutor-workspace .tutor-composer textarea:focus-visible { outline: none; }
+.free-tutor-workspace :is(input,textarea) { caret-color: var(--ftu-accent); }
+.noviq-app .free-tutor-workspace > aside {
+  width: clamp(210px, 17.5vw, 254px);
+  background: var(--ftu-glass) !important;
+  border-color: var(--ftu-edge);
+  backdrop-filter: blur(12px) saturate(1.14);
+}
+.noviq-app .free-tutor-workspace > div.relative {
+  background: var(--ftu-pane) !important;
+  color: var(--ftu-ink);
+  border: 0;
+  backdrop-filter: none;
+}
+.free-tutor-workspace > aside nav { background: transparent; color: var(--ftu-ink); }
+.free-tutor-workspace > aside nav > div:first-child { padding: 19px 15px 8px; }
+.free-tutor-workspace > aside h3 { font-size: 19px; letter-spacing: -.02em; }
+.free-tutor-workspace > aside :is(p,h4) { color: var(--ftu-muted); }
+.free-tutor-workspace > aside nav > div:first-child > div:first-child > p { font-size: 11px; }
+.noviq-app .free-tutor-workspace > aside nav > div:first-child > div:last-child {
+  background: var(--ftu-pane) !important;
+  border-color: var(--ftu-edge);
+}
+.free-tutor-workspace > aside input { font-size: 13px; color: var(--ftu-ink); }
+.free-tutor-workspace > aside input::placeholder { color: var(--ftu-muted); }
+.noviq-app .free-tutor-workspace > aside button.bg-blue-600 {
+  background: transparent;
+  border: 1px solid var(--ftu-accent);
+  color: var(--ftu-accent);
+  box-shadow: none;
+}
+.noviq-app .free-tutor-workspace > aside button.bg-blue-600:hover:not(:disabled),
+.free-tutor-workspace > aside [data-conversation-id]:hover:not(:disabled) { background: var(--ftu-soft); }
+.noviq-app .free-tutor-workspace > aside [data-conversation-id]:not([aria-current="true"]) {
+  background: transparent;
+  color: var(--ftu-ink);
+}
+.noviq-app .free-tutor-workspace > aside [data-conversation-id]:hover:not(:disabled) {
+  background: var(--ftu-soft);
+}
+.free-tutor-workspace > aside [data-conversation-id][aria-current="true"] {
+  background: var(--ftu-bubble);
+  color: var(--ftu-accent);
+  box-shadow: none;
+}
+.noviq-app .free-tutor-workspace .ftu-chat-header {
+  min-height: 84px;
+  padding: 13px 19px;
+  background: var(--ftu-header) !important;
+  border-color: var(--ftu-edge);
+}
+.free-tutor-workspace .ftu-chat-header h2 {
+  color: var(--ftu-ink);
+  font-size: 21px;
+  font-weight: 730;
+  letter-spacing: -.025em;
+}
+.free-tutor-workspace .ftu-chat-header h2 + p { color: var(--ftu-muted); }
+.free-tutor-workspace .ftu-chat-controls > :is(div,span) {
+  background: var(--ftu-soft);
+  border-color: var(--ftu-edge);
+  color: var(--ftu-muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.free-tutor-workspace .ftu-chat-controls > div { color: var(--ftu-ink); }
+.free-tutor-workspace .ftu-chat-controls > button {
+  border-color: var(--ftu-edge);
+  color: var(--ftu-muted);
+  background: var(--ftu-pane);
+}
+.free-tutor-workspace .ftu-chat-controls > button[aria-pressed="true"] {
+  color: var(--ftu-accent);
+  background: var(--ftu-bubble);
+}
+.free-tutor-workspace .ftu-mobile-controls {
+  background: var(--ftu-header);
+  color: var(--ftu-ink);
+  border-color: var(--ftu-edge);
+}
+.noviq-app .free-tutor-workspace .tutor-messages {
+  padding: 20px 23px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.free-tutor-workspace .ftu-turn { gap: 13px; }
+.free-tutor-workspace .ftu-message {
+  width: fit-content;
+  max-width: min(calc(100% - 54px), 72ch);
+  border: 1px solid var(--ftu-edge);
+  background: var(--ftu-pane);
+  color: var(--ftu-ink);
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 15px 17px;
+  border-radius: 15px;
+  box-shadow: none;
+}
+.noviq-app .free-tutor-workspace .chat-user-message {
+  max-width: min(88%, 62ch);
+  background: var(--ftu-bubble) !important;
+  color: var(--ftu-ink) !important;
+  border-color: transparent;
+  padding: 12px 16px;
+}
+.noviq-app .free-tutor-workspace .chat-user-message :is(p, span, a, li, strong, code, h1, h2, h3, h4, h5, h6, blockquote, em, small, time, pre) {
+  color: var(--ftu-ink) !important;
+}
+.free-tutor-workspace .ftu-turn.flex-row-reverse > div:first-child { display: none; }
+.free-tutor-workspace .ftu-message :is(h1,h2,h3,h4) {
+  font-size: 1.15em;
+  font-weight: 720;
+  letter-spacing: -.02em;
+  margin-bottom: .45em;
+}
+.free-tutor-workspace .ftu-message li::marker { color: var(--ftu-accent); }
+.free-tutor-workspace .ftu-message .ftu-example {
+  background: var(--ftu-soft);
+  border-inline-start: 2px solid var(--ftu-accent);
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin: 10px 0;
+}
+.free-tutor-workspace .ftu-message .ftu-example:last-child { margin-bottom: 0; }
+.free-tutor-workspace .ftu-attachment { background: var(--ftu-soft); color: var(--ftu-ink); border-color: var(--ftu-edge); }
+.noviq-app .free-tutor-workspace .ftu-compose-wrap {
+  background: var(--ftu-pane);
+  padding: 8px 15px 12px;
+  border-top: 0;
+}
+.ftu-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.ftu-prompts button {
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 1px solid var(--ftu-edge);
+  border-radius: 8px;
+  background: var(--ftu-pane);
+  color: var(--ftu-muted);
+  font-size: 11px;
+}
+.ftu-prompts button:hover { background: var(--ftu-soft); }
+.noviq-app .free-tutor-workspace .tutor-composer {
+  background: var(--ftu-pane) !important;
+  border: 1px solid var(--ftu-edge);
+  border-radius: 15px;
+  padding: 7px 9px;
+  box-shadow: none;
+}
+.noviq-app .free-tutor-workspace .tutor-composer:focus-within {
+  border-color: var(--ftu-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb,var(--ftu-accent) 17%,transparent);
+}
+.noviq-app .free-tutor-workspace .tutor-composer textarea {
+  min-height: 43px;
+  max-height: 100px;
+  padding: 8px 6px;
+  color: var(--ftu-ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.free-tutor-workspace .tutor-composer textarea::placeholder { color: var(--ftu-muted); }
+.free-tutor-workspace .tutor-composer > div { border-color: var(--ftu-edge); }
+.free-tutor-workspace .ftu-compose-tools button {
+  min-width: 44px;
+  min-height: 40px;
+  justify-content: center;
+  color: var(--ftu-muted);
+}
+.free-tutor-workspace .ftu-compose-tools button:hover { background: var(--ftu-tool-hover); color: var(--ftu-ink); }
+.free-tutor-workspace .ftu-compose-tools button[aria-pressed="true"] { background: #af2d42; color: #fff; }
+.noviq-app .free-tutor-workspace .tutor-composer button.bg-blue-600 {
+  min-height: 42px;
+  padding: 7px 15px;
+  border-radius: 11px;
+  background: var(--ftu-action);
+  color: #fff;
+  box-shadow: none;
+}
+.free-tutor-workspace .ftu-compose-wrap > p { color: var(--ftu-muted); font-size: 10px; }
+@media (max-width: 1279px) {
+  .noviq-app .free-tutor-workspace .ftu-chat-header { min-height: 60px; padding: 9px 13px; }
+}
+@media (max-width: 1023px) {
+  .noviq-app[data-free-page="tutor"]:not(.pro-environment) { height: 100dvh; }
+}
+@media (max-width: 700px) {
+  .noviq-app[data-free-page="tutor"]:not(.pro-environment) [data-page-scroll] { padding: 4px 9px 8px; }
+  .noviq-app .free-tutor-workspace { border-radius: 15px; }
+  .noviq-app .free-tutor-workspace .tutor-messages { padding: 13px 10px; }
+  .noviq-app .free-tutor-workspace .ftu-chat-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .free-tutor-workspace .ftu-chat-controls > span[role="status"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .free-tutor-workspace .ftu-turn { gap: 7px; }
+  .free-tutor-workspace .ftu-message { font-size: 14px; padding: 9px 11px; }
+  .free-tutor-workspace .ftu-chat-header h2 { font-size: 17px; }
+  .free-tutor-workspace .ftu-chat-controls > :is(div,span) { font-size: 10px; padding: 4px 6px; }
+  .noviq-app .free-tutor-workspace .ftu-compose-wrap { padding: 5px 8px 8px; }
+  .ftu-prompts { flex-wrap: nowrap; overflow: auto; scrollbar-width: thin; }
+  .ftu-prompts button { flex-shrink: 0; }
+  .free-tutor-workspace .ftu-compose-tools button { min-height: 44px; padding-inline: 7px; }
+  .noviq-app .free-tutor-workspace .tutor-composer button.bg-blue-600 { min-height: 44px; padding-inline: 12px; }
+}
+@media (max-width: 700px) and (max-height: 620px) {
+  .noviq-app .free-tutor-workspace .ftu-mobile-controls { padding-block: 3px; }
+  .noviq-app .free-tutor-workspace .ftu-chat-header {
+    min-height: 0;
+    padding: 4px 8px;
+    gap: 4px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .free-tutor-workspace .ftu-chat-header > div:first-child { gap: 5px; }
+  .free-tutor-workspace .ftu-chat-header > div:first-child > div:first-child { width: 29px; height: 29px; }
+  .free-tutor-workspace .ftu-chat-header h2 { font-size: 14px; }
+  .free-tutor-workspace .ftu-chat-controls { gap: 4px; }
+  .free-tutor-workspace .ftu-chat-controls > button { padding: 6px; }
+  .noviq-app .free-tutor-workspace .tutor-messages { padding-block: 3px; }
+  .noviq-app .free-tutor-workspace .ftu-compose-wrap { padding-block: 4px; }
+  .noviq-app .free-tutor-workspace .tutor-composer > div { padding-top: 2px; }
+  .ftu-prompts { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .noviq-app .free-tutor-workspace > aside { background: var(--ftu-header) !important; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .free-tutor-workspace * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
