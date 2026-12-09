@@ -14,7 +14,7 @@
 
 /* Exam-first study timetable, isolated from the Pro workspace and setup flow. */
 .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable{
-  --study-surface:#f9f8f7;--study-ink:#10182d;--study-line:#dce0e9;--study-blue:#1246df;
+  --study-surface:#f9f8f7;--study-glass:rgb(249 248 247 / .86);--study-ink:#10182d;--study-line:#dce0e9;--study-blue:#1246df;
   color:var(--study-ink);
 }
 .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-header{flex-direction:row;align-items:center;flex-wrap:wrap;padding:12px 0 16px}
@@ -54,7 +54,7 @@
 .sp-study-backlog{margin:18px 0;border:1px solid var(--study-line);border-radius:10px;background:var(--study-surface)}
 .sp-study-backlog>summary{cursor:pointer;font-weight:700;padding:10px 15px;min-height:44px}
 .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-backlog .sp-task-rail{border:0;border-radius:10px}
-.noviq-app.free-dashboard-active.dark[data-free-page=planner]:not(.pro-environment) .sp-study-timetable{--study-surface:#15253b;--study-ink:#edf3ff;--study-line:#334660;--study-blue:#89a4ff}
+.noviq-app.free-dashboard-active.dark[data-free-page=planner]:not(.pro-environment) .sp-study-timetable{--study-surface:#15253b;--study-glass:rgb(21 37 59 / .90);--study-ink:#edf3ff;--study-line:#334660;--study-blue:#89a4ff}
 .noviq-app.free-dashboard-active.dark[data-free-page=planner]:not(.pro-environment) .sp-study-day .sp-study-start,.noviq-app.free-dashboard-active.dark[data-free-page=planner]:not(.pro-environment) .sp-study-day .sp-task-check[aria-checked=true]{background:#2252dd;border-color:#2252dd;color:white}
 @media(max-width:1120px){
   .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-workspace{grid-template-columns:minmax(0,1fr)}
@@ -66,10 +66,10 @@
   .sp-study-day{padding:16px 13px}
 }
 .noviq-app[data-free-page=planner]:not(.pro-environment) [data-page-scroll]:has(.sp-study-timetable){
-  background:#faf9f8!important;
+  background:transparent!important;
 }
 .noviq-app.dark[data-free-page=planner]:not(.pro-environment) [data-page-scroll]:has(.sp-study-timetable){
-  background:#101d30!important;
+  background:transparent!important;
 }
 .sp-study-ai{margin-top:16px}
 .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-toolbar{padding-top:12px;padding-bottom:8px;min-height:52px}
@@ -80,4 +80,48 @@
   .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-header{padding-top:4px;padding-bottom:9px}
   .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-save-strip{gap:3px 10px}
   .sp-study-goal{margin-bottom:12px;padding:10px 13px;gap:4px 12px}
+}
+
+/* Leave the workspace wallpaper visible while retaining a solid calendar grid. */
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable :is(.sp-study-goal,.sp-calendar-workspace){
+  background:var(--study-glass);
+}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-timetable{
+  background:var(--study-surface);
+}
+
+/* Liquid surfaces frame the study content; the time grid remains opaque. */
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable {
+  --study-liquid: linear-gradient(140deg, rgb(255 255 255 / .84), rgb(222 234 255 / .46));
+  --study-rim: rgb(255 255 255 / .88);
+  --study-depth: 0 8px 28px rgb(42 77 140 / .09), inset 0 1px 0 rgb(255 255 255 / .94), inset 0 -1px 0 rgb(91 128 194 / .16);
+}
+.noviq-app.free-dashboard-active.dark[data-free-page=planner]:not(.pro-environment) .sp-study-timetable {
+  --study-liquid: linear-gradient(140deg, rgb(40 60 91 / .86), rgb(18 31 55 / .73));
+  --study-rim: rgb(144 174 222 / .38);
+  --study-depth: 0 8px 24px rgb(0 8 22 / .19), inset 0 1px 0 rgb(173 201 245 / .18);
+}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-workspace {
+  background:transparent;
+  border:0;
+  gap:14px;
+}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable :is(.sp-study-goal,.sp-study-day,.sp-calendar-surface) {
+  background:var(--study-liquid);
+  border:1px solid var(--study-rim);
+  border-radius:17px;
+  box-shadow:var(--study-depth);
+  backdrop-filter:blur(20px) saturate(1.28);
+}
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-calendar-surface { overflow:hidden; }
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-study-day { align-self:start; }
+.noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable .sp-timetable {
+  margin:4px 10px 10px;
+  border:1px solid var(--study-line);
+  border-radius:10px;
+  overflow:hidden;
+}
+@media(prefers-reduced-transparency:reduce) {
+  .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable { --study-liquid:var(--study-surface); }
+  .noviq-app.free-dashboard-active[data-free-page=planner]:not(.pro-environment) .sp-study-timetable :is(.sp-study-goal,.sp-study-day,.sp-calendar-surface) { backdrop-filter:none; }
 }
