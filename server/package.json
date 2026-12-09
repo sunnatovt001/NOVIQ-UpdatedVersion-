@@ -12,10 +12,13 @@
     "check:atlas": "node --env-file=.env scripts/check-atlas.mjs",
     "migration:status": "node --env-file=.env scripts/migration-status.mjs"
   },
-  "overrides": { "uuid": "^11.1.1" },
+  "overrides": {
+    "uuid": "^11.1.1",
+    "websocket-driver": "^0.8.3"
+  },
   "dependencies": {
     "firebase-admin": "13.10.0",
     "firebase-scrypt": "2.2.0",
-    "mongodb": "7.7.0"
+    "mongodb": "7.10.0"
   }
 }
