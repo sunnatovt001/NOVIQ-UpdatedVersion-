@@ -399,6 +399,7 @@ export const Admin = ({ setActiveTab }: { setActiveTab?: (t: string) => void }) 
       return matchesSearch && matchesPlan && matchesGoal && matchesActivity;
     });
   }, [activeThisWeek, activeToday, activityFilter, goalFilter, planFilter, rows, search]);
+  const visibleRows = adminView === 'overview' ? filteredRows.slice(0, 3) : filteredRows;
 
   const selectedUser = rows.find((row) => row.id === selectedUserId);
   const selectedUserRecords = useMemo(
@@ -1035,7 +1036,7 @@ export const Admin = ({ setActiveTab }: { setActiveTab?: (t: string) => void }) 
         title="User management"
         className="ag-users"
         eyebrow="Accounts"
-        action={<StatusBadge tone="info">{errors.users && !users.length ? "Unavailable" : `${filteredRows.length} shown`}</StatusBadge>}
+        action={<StatusBadge tone="info">{errors.users && !users.length ? "Unavailable" : `${visibleRows.length} shown`}</StatusBadge>}
       >
         <div className="mb-5 grid gap-3 xl:grid-cols-[minmax(0,1fr)_170px_210px_190px]">
           <div className="relative">
@@ -1082,7 +1083,7 @@ export const Admin = ({ setActiveTab }: { setActiveTab?: (t: string) => void }) 
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--admin-border)]">
-                {(adminView==='overview'?filteredRows.slice(0,3):filteredRows).map((row) => (
+                {visibleRows.map((row) => (
                   <tr key={row.id} onClick={() => setSelectedUserId(row.id)} className="admin-table-row cursor-pointer transition">
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-3">
@@ -1129,7 +1130,7 @@ export const Admin = ({ setActiveTab }: { setActiveTab?: (t: string) => void }) 
         )}
       </Section>
 
-      {adminView==='overview'&&<div className="ag-users-footer"><span>Showing {Math.min(filteredRows.length,3)} of {filteredRows.length} matching accounts</span><button type="button" onClick={()=>setAdminView('users')}>View all users →</button></div>}
+      {adminView==='overview'&&<div className="ag-users-footer"><span>Showing {visibleRows.length} of {filteredRows.length} matching accounts</span><button type="button" onClick={()=>setAdminView('users')}>View all users →</button></div>}
 
       <div style={{ display: loadActivity ? undefined : "none" }} className="ag-operations grid gap-6 xl:grid-cols-12">
         <Section title="Payment operations" eyebrow="Subscriptions" className="ag-payments xl:col-span-5" action={<StatusBadge tone={pendingSubscriptionDocs.length ? "warn" : "neutral"}>{pendingSubscriptionDocs.length ? "Review needed" : "No pending requests"}</StatusBadge>}>
