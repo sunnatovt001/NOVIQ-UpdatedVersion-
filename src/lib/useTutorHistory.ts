@@ -31,10 +31,10 @@ export const reconcileTutorSync=(messages:ChatMessage[],operations:OfflineSyncOp
 };
 const key=(uid:string)=>`noviq:tutor-history:v1:${uid}`;
 const PAGE=80;
-export function useTutorHistory(uid?:string){
+export function useTutorHistory(uid?:string, startNewOnEntry = false){
   const [all,setAll]=useState<ChatMessage[]>([]);
   const [stateUid,setStateUid]=useState<string|undefined>();
-  const [activeId,setActiveId]=useState("legacy");
+  const [activeId,setActiveId]=useState(() => startNewOnEntry ? makeSyncId("conversation") : "legacy");
   const [error,setError]=useState("");
   const [saveError,setSaveError]=useState("");
   const [revision,setRevision]=useState(0);
@@ -52,17 +52,22 @@ export function useTutorHistory(uid?:string){
     }
     catch{setSaveError("This device could not save the conversation. Keep this page open and retry saving.");}
   };
+  useEffect(() => {
+    if (startNewOnEntry) setActiveId(makeSyncId("conversation"));
+  }, [uid, startNewOnEntry]);
   useEffect(()=>{
     const run=++generation.current;
-    setStateUid(uid);setAll([]);setActiveId("legacy");setError("");setSaveError("");setHasOlder(false);cursor.current=null;loadingRef.current=false;setLoadingOlder(false);
+    setStateUid(uid);setAll([]);if(!startNewOnEntry)setActiveId("legacy");setError("");setSaveError("");setHasOlder(false);cursor.current=null;loadingRef.current=false;setLoadingOlder(false);
     cacheWritable.current=true;
     if(!uid)return;
     try{
       const saved=loadLocalDataStrict<ChatMessage[]>(key(uid),[]);
       if(!Array.isArray(saved))throw new Error("Invalid chat cache");
       setAll(mergeChatMessages(saved));
-      const selection=loadLocalDataStrict<string>(`${key(uid)}:active`,"legacy");
-      if(typeof selection==="string")setActiveId(selection);
+      if (!startNewOnEntry) {
+        const selection=loadLocalDataStrict<string>(`${key(uid)}:active`,"legacy");
+        if(typeof selection==="string")setActiveId(selection);
+      }
     }catch{cacheWritable.current=false;setSaveError("Saved device history could not be read. It has been preserved; cloud history is still available.");}
     const refresh=(event:Event)=>{
       if((event as CustomEvent).detail?.uid===uid){
@@ -89,15 +94,15 @@ export function useTutorHistory(uid?:string){
       if(!cursor.current){cursor.current=snapshot.docs.at(-1)||null;setHasOlder(snapshot.docs.length===PAGE);}
     },failure=>{window.clearTimeout(timer);console.error("Tutor history read failed",{code:failure.code});if(run===generation.current)setError("Saved conversation temporarily unavailable. You can still ask a question.");});
     return()=>{generation.current++;window.clearTimeout(timer);stop();window.removeEventListener("noviq:tutor-history",refresh);window.removeEventListener("noviq:offline-sync",refreshSync);window.removeEventListener("storage",refreshStorage);};
-  },[uid,revision]);
+  },[uid,revision,startNewOnEntry]);
   const pendingCloud=all.some(message=>message.pendingCloud);
   useEffect(()=>{
     if(!pendingCloud)setSaveError(current=>/cloud sync|cloud save failed|could not sync/.test(current)?"":current);
   },[pendingCloud]);
   useEffect(()=>{if(uid && stateUid===uid)cache(all,uid);},[all,uid,stateUid]);
   const select=useCallback((id:string)=>{
-    setActiveId(id);if(uid)try{saveLocalData(`${key(uid)}:active`,id);}catch{setSaveError("Chat selection could not be saved on this device.");}
-  },[uid]);
+    setActiveId(id);if(uid && !startNewOnEntry)try{saveLocalData(`${key(uid)}:active`,id);}catch{setSaveError("Chat selection could not be saved on this device.");}
+  },[uid,startNewOnEntry]);
   const newChat=()=>select(makeSyncId("conversation"));
   const add=useCallback((message:Omit<ChatMessage,"id">,conversationId=activeId)=>{
     if(!uid)throw new Error("Sign in to save your conversation.");

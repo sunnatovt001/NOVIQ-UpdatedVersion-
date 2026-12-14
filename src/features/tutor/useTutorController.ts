@@ -26,7 +26,7 @@ export function useTutorController(cinematic = false) {
   const { profile, user } = useAuth();
   const tutorModes=useTutorModes(user?.uid),{proTutorMode,explanationDepth,shareProContext}=tutorModes;
   const { locale, t } = useLocale();
-  const chat = useTutorHistory(user?.uid);
+  const chat = useTutorHistory(user?.uid, true);
   const [historyOpen, setHistoryOpen] = useState(false);
   const closeHistory = useCallback(() => setHistoryOpen(false), []);
   const voiceLanguage: TutorLanguage =
