@@ -142,8 +142,8 @@ export const Landing = () => {
             <ul className="nl-checklist">{copy.showcasePoints.map(point => <li key={point}><Check size={13} aria-hidden="true"/>{point}</li>)}</ul>
           </div>
           <figure className="nl-device-showcase">
-            <div className="nl-laptop"><img src="/landing/dashboard-empty-desktop.webp" srcSet="/landing/dashboard-empty-desktop-small.webp 720w, /landing/dashboard-empty-desktop.webp 1440w" sizes="(max-width: 599px) calc(100vw - 70px), (max-width: 899px) 50vw, 680px" alt={copy.screenshotAlt} width="1440" height="960" loading="lazy" decoding="async"/></div>
-            <div className="nl-phone"><img src="/landing/dashboard-empty-mobile.webp" srcSet="/landing/dashboard-empty-mobile-small.webp 195w, /landing/dashboard-empty-mobile.webp 390w" sizes="(max-width: 599px) 24vw, 160px" alt={copy.mobileAlt} width="390" height="844" loading="lazy" decoding="async"/></div>
+            <div className="nl-laptop"><img src="/landing/pro-planner-desktop.webp" srcSet="/landing/pro-planner-desktop-small.webp 720w, /landing/pro-planner-desktop.webp 1440w" sizes="(max-width: 599px) calc(100vw - 70px), (max-width: 899px) 50vw, 680px" alt={copy.screenshotAlt} width="1440" height="960" loading="lazy" decoding="async"/></div>
+            <div className="nl-phone"><img src="/landing/pro-planner-mobile.webp" srcSet="/landing/pro-planner-mobile-small.webp 195w, /landing/pro-planner-mobile.webp 390w" sizes="(max-width: 599px) 24vw, 160px" alt={copy.mobileAlt} width="390" height="844" loading="lazy" decoding="async"/></div>
             <figcaption>{copy.screenshotCaption}</figcaption>
           </figure>
         </section>
