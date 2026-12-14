@@ -107,10 +107,61 @@
 .nl-checklist svg { box-sizing: content-box; border: 1px solid #d1e0ff; padding: 4px; border-radius: 50%; background: #eaf1ff; color: var(--nl-accent); }
 .nl-device-showcase { min-width: 0; position: relative; padding: 18px 35px 52px 0; isolation: isolate; }
 .nl-device-showcase::before { content: ""; position: absolute; inset: 0 -25px 2% -30px; background: radial-gradient(ellipse, #d4e6ffb5, transparent 70%); z-index: -1; }
-.nl-laptop { border: 7px solid #202b3e; border-radius: 17px 17px 6px 6px; background: var(--nl-surface); box-shadow: 0 25px 38px #243f6b18; position: relative; }
-.nl-laptop img { display: block; width: 100%; height: auto; border-radius: 9px 9px 0 0; }
-.nl-laptop::after { content: ""; position: absolute; height: 13px; left: -7%; right: -7%; bottom: -16px; background: linear-gradient(#c5d0e1, #687b94); border-radius: 0 0 45% 45%; box-shadow: 0 12px 18px #102d5f25; }
-.nl-phone { position: absolute; right: 0; bottom: 55px; width: 24%; border: 5px solid #202b3e; border-radius: 24px; background: #fff; box-shadow: -12px 15px 30px #14213d30; overflow: hidden; }
+.nl-laptop {
+  position: relative;
+  border: clamp(4px, .65vw, 9px) solid #101114;
+  border-radius: clamp(10px, 1.35vw, 21px) clamp(10px, 1.35vw, 21px) 4px 4px;
+  background: #101114;
+  box-shadow: 0 0 0 1px #8d939e, 0 25px 38px #243f6b18;
+}
+.nl-laptop img { display: block; width: 100%; height: auto; border-radius: 9px 9px 2px 2px; }
+.nl-laptop::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  translate: -50%;
+  width: 13%;
+  height: clamp(4px, .85vw, 13px);
+  border-radius: 0 0 6px 6px;
+  background: #101114;
+}
+.nl-laptop::after {
+  content: "";
+  position: absolute;
+  height: clamp(7px, 1vw, 14px);
+  left: -6%;
+  right: -6%;
+  top: calc(100% + clamp(4px, .65vw, 9px));
+  background:
+    linear-gradient(#888e98, #bec3cc) center top / 15% 42% no-repeat,
+    linear-gradient(#e6e8eb 0%, #b9bec7 55%, #717785 100%);
+  border-radius: 2px 2px 8% 8% / 2px 2px 85% 85%;
+  box-shadow: 0 10px 16px #102d5f2b;
+}
+.nl-phone {
+  position: absolute;
+  right: 0;
+  bottom: 55px;
+  width: 24%;
+  padding: clamp(10px, 1.18vw, 20px) 0 0;
+  border: clamp(2px, .37vw, 5px) solid #141519;
+  border-radius: clamp(12px, 2vw, 34px);
+  background: #f1f7ff;
+  box-shadow: 0 0 0 1px #878e9b, -12px 15px 30px #14213d30;
+  overflow: hidden;
+}
+.nl-phone::before {
+  content: "";
+  position: absolute;
+  top: clamp(3px, .42vw, 7px);
+  left: 50%;
+  translate: -50%;
+  width: 27%;
+  height: clamp(4px, .58vw, 10px);
+  border-radius: 999px;
+  background: #111216;
+}
 .nl-phone img { display: block; width: 100%; height: auto; }
 .nl-device-showcase figcaption { position: absolute; left: 0; bottom: 0; right: 0; text-align: center; font-size: 10px; color: var(--nl-muted); line-height: 1.5; padding: 0 8px; }
 .nl-tools { margin-top: 78px; }
@@ -189,7 +240,7 @@
   .nl-brain-stage { width: min(390px, 100%); margin: 16px auto 0; aspect-ratio: 1.2; }.nl-float { font-size: 8px; }.nl-float-plan { top: 6%; left: 1%; }.nl-float-book { right: 1%; top: 23%; }.nl-float-deck { bottom: 12%; right: 3%; }.nl-motion { right: 0; bottom: 0; }
   .nl-benefits { grid-template-columns: 1fr; margin-top: 35px; gap: 12px; }.nl-benefits article { display: flex; padding: 22px 18px; gap: 18px; }.nl-benefits .nl-icon-shell { width: 54px; height: 54px; margin: 0; }.nl-benefits h2 { font-size: 16px; }.nl-benefits p { font-size: 13px; }
   .nl-showcase { grid-template-columns: 1fr; margin-top: 54px; gap: 30px; }.nl-showcase h2 { font-size: 35px; }.nl-showcase-copy > p:not(.nl-eyebrow) { font-size: 14px; }.nl-showcase-copy .nl-eyebrow { font-size: 8px; margin-bottom: 18px; }.nl-checklist { gap: 12px; }
-  .nl-device-showcase { padding: 4px 22px 48px 0; }.nl-laptop { border-width: 4px; border-radius: 11px 11px 4px 4px; }.nl-laptop img { border-radius: 6px; }.nl-laptop::after { bottom: -11px; height: 8px; left: -3%; right: -3%; }.nl-phone { width: 25%; bottom: 48px; border-width: 3px; border-radius: 15px; }
+  .nl-device-showcase { padding: 4px 22px 48px 0; }.nl-phone { width: 25%; bottom: 48px; }
   .nl-tools { margin-top: 52px; }.nl-section-heading { grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }.nl-section-heading .nl-eyebrow { font-size: 8px; }.nl-section-heading h2 { font-size: 32px; }.nl-section-heading > p { font-size: 13px; margin-left: 0; }
   .nl-tool-grid { grid-template-columns: 1fr; gap: 12px; }.nl-feature-card { padding: 20px 16px; gap: 15px; }.nl-feature-title { font-size: 14px; }.nl-feature-description { font-size: 13px; }.nl-feature-card .nl-icon-shell { width: 52px; height: 52px; }
   .nl-ending { grid-template-columns: 1fr; padding: 27px 22px; gap: 23px; margin-top: 26px; }.nl-ending h2 { font-size: 28px; }.nl-ending .nl-eyebrow { font-size: 8px; }.nl-ending-action { border-left: 0; border-top: 1px solid #d7e3f8; padding: 20px 0 0; }
