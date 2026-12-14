@@ -78,3 +78,48 @@
 .noviq-app.pro-sidebar-unified [data-floating-tutor]>.saidamin-glass-launcher>span:last-child>span:last-child{color:#49628f}
 .noviq-app.pro-sidebar-unified.dark [data-floating-tutor]>.saidamin-glass-launcher{background:rgba(20,47,78,.48)!important;border-color:rgba(166,203,255,.35)!important;box-shadow:0 8px 26px rgba(2,12,30,.2),inset 0 1px 0 rgba(255,255,255,.12);color:#eff6ff}
 .noviq-app.pro-sidebar-unified.dark [data-floating-tutor]>.saidamin-glass-launcher>span:last-child>span:last-child{color:#bed0eb}
+
+.noviq-app.pro-environment.pro-sidebar-unified[data-pro-theme] {
+  --pro-shell-glass: linear-gradient(132deg, #ffffff86, #e2f2ff44 48%, #cae5ff66);
+  --pro-shell-rim: #ffffffb0;
+  --pro-shell-highlight: #ffffffa0;
+}
+
+.noviq-app.pro-environment.pro-sidebar-unified.dark[data-pro-theme] {
+  --pro-shell-glass: linear-gradient(132deg, #203a60ba, #1427459c 55%, #132643bf);
+  --pro-shell-rim: #a6c7ff38;
+  --pro-shell-highlight: #b4d7ff2e;
+}
+
+.noviq-app.pro-environment.pro-sidebar-unified[data-pro-theme] > main > [data-page-scroll],
+.noviq-app.pro-environment.pro-sidebar-unified[data-pro-theme] > main > [data-pro-shell-header]::before {
+  border: 1px solid var(--pro-shell-rim);
+  border-radius: 24px;
+  background: var(--pro-shell-glass);
+  box-shadow: inset 0 1px 0 var(--pro-shell-highlight), 0 8px 26px #21457612;
+}
+
+.noviq-app.pro-environment.pro-sidebar-unified[data-pro-theme] > main > [data-pro-shell-header] {
+  margin-bottom: 8px;
+}
+
+.noviq-app.pro-environment.pro-sidebar-unified[data-pro-theme] > main > [data-pro-shell-header]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  backdrop-filter: blur(18px) saturate(135%);
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .noviq-app.pro-environment.pro-sidebar-unified[data-pro-theme] > .app-sidebar {
+    transition: width 320ms cubic-bezier(.25,.8,.25,1);
+  }
+}
+
+@media (max-width: 600px) {
+  .noviq-app.pro-environment.pro-sidebar-unified[data-pro-theme] > main > [data-page-scroll] {
+    border-radius: 18px;
+  }
+}
