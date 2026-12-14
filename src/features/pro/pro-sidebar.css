@@ -91,8 +91,7 @@
   --pro-shell-highlight: #b4d7ff2e;
 }
 
-.noviq-app.pro-environment.pro-sidebar-unified[data-pro-theme] > main > [data-page-scroll],
-.noviq-app.pro-environment.pro-sidebar-unified[data-pro-theme] > main > [data-pro-shell-header]::before {
+.noviq-app.pro-environment.pro-sidebar-unified[data-pro-theme] > main > [data-page-scroll] {
   border: 1px solid var(--pro-shell-rim);
   border-radius: 24px;
   background: var(--pro-shell-glass);
@@ -101,15 +100,6 @@
 
 .noviq-app.pro-environment.pro-sidebar-unified[data-pro-theme] > main > [data-pro-shell-header] {
   margin-bottom: 8px;
-}
-
-.noviq-app.pro-environment.pro-sidebar-unified[data-pro-theme] > main > [data-pro-shell-header]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  backdrop-filter: blur(18px) saturate(135%);
 }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
