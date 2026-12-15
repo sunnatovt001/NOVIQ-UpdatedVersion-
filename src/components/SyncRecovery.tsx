@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { CloudUpload, ChevronDown } from "lucide-react";
+import { CloudUpload } from "lucide-react";
 import { useAuth } from "@/src/contexts/AuthContext";
 import { exportPendingChanges, flushOfflineSyncQueue, getOfflineSyncQueue, importPendingChanges } from "@/src/lib/offlineSync";
 import { withDeadline } from "@/src/lib/asyncRequest";
@@ -14,16 +14,14 @@ const SYNC_COPY = {
 const formatCopy = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (match, name: string) => Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match);
 
-export const SyncRecovery = ({ alwaysVisible = false }: {alwaysVisible?: boolean}) => {
+export const SyncRecovery = () => {
   const { user } = useAuth();
-  const { locale, t } = useLocale();
+  const { locale } = useLocale();
   const copy = SYNC_COPY[locale];
   const [pending, setPending] = useState(0);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const [pendingVisible, setPendingVisible] = useState(false);
   const ownerRef = useRef(user?.uid); ownerRef.current = user?.uid;
   const fileRef = useRef<HTMLInputElement>(null);
   const refresh = useCallback(() => {
@@ -34,7 +32,7 @@ export const SyncRecovery = ({ alwaysVisible = false }: {alwaysVisible?: boolean
     } catch (error) { setError(error instanceof Error ? error.message : copy.readError); }
   }, [copy.readError, user?.uid]);
   useEffect(() => {
-    setStatus("");setBusy(false);setExpanded(false);
+    setStatus("");setBusy(false);
     refresh();
     const timer = window.setInterval(refresh, 10000);
     window.addEventListener("noviq:offline-sync", refresh);
@@ -42,18 +40,13 @@ export const SyncRecovery = ({ alwaysVisible = false }: {alwaysVisible?: boolean
     window.addEventListener("storage", storage);
     return () => { window.clearInterval(timer); window.removeEventListener("noviq:offline-sync", refresh); window.removeEventListener("storage", storage); };
   }, [refresh]);
-  const hasPending = pending > 0;
-  useEffect(() => {
-    // Ordinary writes often settle immediately; do not flash a warning for them.
-    setPendingVisible(false);
-    if (!hasPending) return;
-    const timer = window.setTimeout(() => setPendingVisible(true), 3000);
-    return () => window.clearTimeout(timer);
-  }, [hasPending, user?.uid]);
-  if (!user || (!alwaysVisible && !(hasPending && pendingVisible) && !error)) return null;
+  if (!user) return null;
+  const waiting = locale === 'en' && pending === 1
+    ? '1 change waiting for cloud sync'
+    : formatCopy(copy.waiting, { count: pending });
   const buttonClass = "rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold disabled:opacity-50";
   const contents = <>
-    <p className="font-semibold">{error ? copy.attention : pending ? formatCopy(copy.waiting, { count: pending }) : copy.none}</p>
+    <p className="font-semibold">{error ? copy.attention : pending ? waiting : copy.none}</p>
     <p className="mt-1 text-sm">{copy.safety}</p>
     {(error || status) && <p role={error ? "alert" : "status"} className="mt-2 text-sm">{error || status}</p>}
     <div className="mt-3 flex flex-wrap gap-2">
@@ -74,7 +67,6 @@ export const SyncRecovery = ({ alwaysVisible = false }: {alwaysVisible?: boolean
           window.setTimeout(() => URL.revokeObjectURL(url), 1000);
         } catch (error) { setStatus(error instanceof Error ? error.message : copy.exportFailed); }
       }}>{copy.export}</button>
-      {alwaysVisible && <>
         <button type="button" disabled={busy || !!error} className={buttonClass} onClick={() => fileRef.current?.click()}>{copy.import}</button>
         <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" aria-label={copy.backup} onChange={async event => {
           const file = event.target.files?.[0]; event.target.value = ""; if (!file) return;
@@ -84,22 +76,10 @@ export const SyncRecovery = ({ alwaysVisible = false }: {alwaysVisible?: boolean
             setStatus(formatCopy(copy.imported, { count })); refresh();
           } catch (error) { setStatus(error instanceof Error ? error.message : copy.importFailed); }
         }}/>
-      </>}
     </div>
   </>;
-  if (alwaysVisible) return <details className="sync-recovery-card mb-5 rounded-2xl border p-4" style={{borderColor:"var(--noviq-border)",background:"var(--noviq-card)",color:"var(--noviq-text)"}}>
-    <summary className="flex min-h-11 cursor-pointer items-center gap-3"><CloudUpload size={18} aria-hidden="true"/><span className="flex-1 font-semibold">{copy.region}</span><span className="text-xs" style={{color:"var(--noviq-muted)"}}>{error ? copy.attention : pending ? formatCopy(copy.waiting,{count:pending}) : copy.none}</span></summary>
+  return <details className="sync-recovery-card mb-5 rounded-2xl border p-4" style={{borderColor:"var(--noviq-border)",background:"var(--noviq-card)",color:"var(--noviq-text)"}}>
+    <summary className="flex min-h-11 cursor-pointer items-center gap-3"><CloudUpload size={18} aria-hidden="true"/><span className="flex-1 font-semibold">{copy.region}</span><span className="text-xs" style={{color:"var(--noviq-muted)"}}>{error ? copy.attention : pending ? waiting : copy.none}</span></summary>
     <div className="mt-4 border-t pt-4" style={{borderColor:"var(--noviq-border)"}}>{contents}</div>
   </details>;
-  return <section className="relative z-40 mb-2 shrink-0 text-slate-900" aria-label={copy.region}>
-    <details open={expanded} onKeyDown={event => { if (event.key === "Escape") { setExpanded(false); (event.currentTarget.querySelector("summary") as HTMLElement)?.focus(); } }}>
-      <summary onClick={event => { event.preventDefault(); setExpanded(value => !value); }} className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium [&::-webkit-details-marker]:hidden">
-        <CloudUpload size={16} className="shrink-0 text-amber-700" aria-hidden="true" />
-        <span className="min-w-0 flex-1">{error ? t("sync.errorSummary") : t("sync.pendingSummary", { count: pending })}</span>
-        <span className="shrink-0 text-amber-800">{t("sync.details")}</span>
-        <ChevronDown size={15} className={expanded ? "rotate-180" : ""} aria-hidden="true" />
-      </summary>
-      <div className="absolute inset-x-0 top-full mt-2 max-h-[65dvh] overflow-y-auto rounded-2xl border border-amber-200 bg-white p-4 shadow-xl" style={{background:"var(--noviq-card)",color:"var(--noviq-text)"}}>{contents}</div>
-    </details>
-  </section>;
 };

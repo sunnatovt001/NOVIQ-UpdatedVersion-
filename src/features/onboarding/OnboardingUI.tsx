@@ -44,12 +44,17 @@ export function OnboardingLayout({ children, copy }: { children: ReactNode; copy
     if (reduceMotion) video.current.pause();
     else void video.current.play().catch(() => { /* Keep the loaded first frame when autoplay is unavailable. */ });
   }, [desktop, videoReady, reduceMotion]);
-  const showVideo = desktop && videoReady && !videoFailed;
+  const connection = typeof navigator !== 'undefined'
+    ? (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    : undefined;
+  const allowVideo = desktop && !reduceMotion && !videoFailed && !connection?.saveData
+    && !['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
+  const showVideo = allowVideo && videoReady;
   return <main className={`noviq-onboarding${showVideo ? ' ob-has-video' : ''}`}>
     <div className="ob-background" aria-hidden="true">
       <div className="ob-video-plane">
         <img className="ob-background-poster" src={backgroundPoster} alt="" loading="eager" fetchPriority="high" width="3840" height="2160" />
-        {desktop && !videoFailed && <video ref={video} className="ob-background-video" src="/onboarding/study-background-loop-4k.mp4" poster={backgroundPoster} width="3840" height="2160" muted loop playsInline autoPlay={!reduceMotion} preload="auto" tabIndex={-1} disablePictureInPicture onLoadedData={(event) => { event.currentTarget.playbackRate = 0.75; setVideoReady(true); }} onError={() => { setVideoFailed(true); setVideoReady(false); }} />}
+        {allowVideo && <video ref={video} className="ob-background-video" src="/onboarding/study-loop-hd.mp4" poster={backgroundPoster} width="1920" height="1080" muted loop playsInline autoPlay={!reduceMotion} preload="auto" tabIndex={-1} disablePictureInPicture onLoadedData={(event) => { event.currentTarget.playbackRate = 0.75; setVideoReady(true); }} onError={() => { setVideoFailed(true); setVideoReady(false); }} />}
         <div className="ob-video-copy-mask" />
       </div>
     </div>

@@ -21,6 +21,7 @@ export function GlassDashboard({ plan, now, status, due, records, blocked, save,
   const [search, setSearch] = useState(''), [error, setError] = useState('');
   const zone = plan?.timezone || 'Asia/Tashkent', today = dateKey(now, zone);
   const language = locale === 'uz' ? 'uz-UZ' : locale === 'ru' ? 'ru-RU' : 'en-US';
+  const streak = visitStreaks(profile).current;
   const weekday = new Date(today + 'T12:00:00Z').getUTCDay();
   const monday = addDays(today, -((weekday + 6) % 7));
   const days = Array.from({ length: 7 }, (_, i) => {
@@ -60,7 +61,7 @@ export function GlassDashboard({ plan, now, status, due, records, blocked, save,
     <div className="gd-stats">{[
       { icon: Clock3, value: value(duration(daily.focusMinutes)), label: tr('Focus time today', 'Bugungi fokus vaqti', 'Фокус сегодня') },
       { icon: CheckSquare, value: value(`${completed} / ${tasks.length}`), label: tr('Tasks completed today', 'Bugun bajarilgan vazifalar', 'Задач выполнено сегодня') },
-      { icon: Flame, value: `${visitStreaks(profile).current} ${tr('days', 'kun', 'дн.')}`, label: tr('Current streak', 'Joriy davomiylik', 'Текущая серия') },
+      { icon: Flame, value: `${streak} ${tr(streak === 1 ? 'day' : 'days', 'kun', 'дн.')}`, label: tr('Current streak', 'Joriy davomiylik', 'Текущая серия') },
       { icon: Layers, value: value(due), label: tr('Cards to review', 'Takrorlanadigan kartalar', 'Карточек к повторению') },
     ].map(({ icon: Icon, value: v, label }) => <div className="gd-panel gd-stat" key={label}><span className="gd-stat-icon"><Icon size={27}/></span><div><strong>{v}</strong><p>{label}</p></div></div>)}</div>
     <div className="gd-grid">

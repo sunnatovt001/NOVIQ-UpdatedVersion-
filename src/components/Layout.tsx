@@ -1,3 +1,4 @@
+import { localizeStudyNotification } from '@/src/lib/localizeStudyNotification';
 import { visitStreaks } from '@/src/lib/visitStreak';
 import { XpIndicator } from "@/src/features/progression/XpIndicator";
 import { useNotificationDismiss } from "@/src/lib/useNotificationDismiss";
@@ -231,7 +232,7 @@ export const Layout: React.FC<{
   setActiveTab: (tab: string) => void;
 }> = ({ children, activeTab, setActiveTab }) => {
   const { profile, signOut, user } = useAuth();
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const mainContent = useRef<HTMLElement>(null);
   const previousTab = useRef(activeTab);
   useEffect(() => {
@@ -267,8 +268,9 @@ export const Layout: React.FC<{
   const firstName = profile?.displayName?.split(" ")[0] || "Student";
   const levelName = profile?.levelName || calculateLevelName(profile?.xp || 0);
   const visibleNotifications = useMemo(
-    () => notifications.filter((notification) => shouldShowPreferenceNotification(profile, notification)),
-    [notifications, profile?.settings]
+    () => notifications.filter((notification) => shouldShowPreferenceNotification(profile, notification))
+      .map(item => localizeStudyNotification(item, locale)),
+    [notifications, profile?.settings, locale]
   );
   const unreadCount = useMemo(
     () => visibleNotifications.filter((notification) => !notification.read).length,
@@ -788,7 +790,7 @@ export const Layout: React.FC<{
               key={activeTab}
               className={cn("mx-auto relative z-10 w-full", activeTab === "tutor" || activeTab === "notes" ? "flex min-h-0 flex-1 flex-col" : "max-w-[1600px]")}
             >
-              {activeTab !== 'profile' && <SyncRecovery />}
+              {activeTab === 'profile' && new URLSearchParams(window.location.search).get('recovery') === '1' && <SyncRecovery />}
               {children}
             </div>
         </div>

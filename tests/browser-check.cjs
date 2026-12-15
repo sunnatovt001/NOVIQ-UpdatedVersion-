@@ -141,12 +141,16 @@ release();await textHas('already');assert.equal(intercepted,1);record('Valid sig
 assert.deepEqual(runtimeErrors.filter(value=>!value.includes('Injected component runtime error')),[]);
 
 await ab('set','viewport','390','844'); await navigate('?testUser=1','#/profile');
+await textHas('Manage your account, study preferences');
+assert.equal(await page.locator('.sync-recovery-card').count(),0);
+await navigate('?testUser=1&recovery=1','#/profile');
 await textHas('No pending cloud changes'); await fit();
 await page.locator('details').filter({hasText:'No pending cloud changes'}).locator('summary').click();
 assert.equal(await page.getByRole('button',{name:'Import pending changes',exact:true}).count(),1);
 await evaluate(`localStorage.setItem('noviq:offlineSyncQueue:v1',JSON.stringify([{id:'set:users/isolated-browser-user/notes/offline',userId:'isolated-browser-user',path:['users','isolated-browser-user','notes','offline'],kind:'set',data:{title:'Retained offline note'},createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),attempts:0,status:'pending'}]))`);
-await navigate('?testUser=1','#/planner'); await textHas("1 changes saved on this device"); await fit();
-await page.locator('[aria-label="Cloud sync recovery"] summary').click();
+await navigate('?testUser=1','#/planner'); await textHas('Smart Planner'); await fit();
+await navigate('?testUser=1&recovery=1','#/profile'); await textHas('1 change waiting for cloud sync');
+await page.locator('.sync-recovery-card summary').click();
 const downloadPromise=page.waitForEvent('download'); await clickText('Export pending changes');
 const download=await downloadPromise; const backup=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
 assert.equal(backup.operations.length,1); assert.equal(backup.operations[0].data.title,'Retained offline note');
