@@ -125,3 +125,10 @@
 .fc-study-backdrop.pro-study[data-pro-portal=study] .fc-study>progress::-webkit-progress-bar{background:#c3d8f733}
 .fc-study-backdrop.pro-study[data-pro-portal=study] .fc-study>progress::-webkit-progress-value{background:#268cff}
 .fc-study-backdrop.pro-study[data-pro-portal=study] .fc-study>progress::-moz-progress-bar{background:#268cff}
+
+@media (max-width: 640px) {
+  .noviq-app.pro-environment[data-pro-theme] .fc-glass .fg-summary > div { display:flex; flex-direction:row; align-items:center; gap:8px; padding:8px 12px; }
+  .noviq-app.pro-environment[data-pro-theme] .fc-glass .fg-summary { grid-template-columns:minmax(0,1fr); }
+  .noviq-app.pro-environment[data-pro-theme] .fc-glass .fg-summary > div > span:last-child { display:flex; gap:10px; align-items:center; }
+  .noviq-app.pro-environment[data-pro-theme] .fc-glass .fg-summary small { font-size:13px; margin:0; }
+}

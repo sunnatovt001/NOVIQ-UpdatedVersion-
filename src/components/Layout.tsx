@@ -233,6 +233,7 @@ export const Layout: React.FC<{
 }> = ({ children, activeTab, setActiveTab }) => {
   const { profile, signOut, user } = useAuth();
   const { t, locale } = useLocale();
+  const [tutorSlot, setTutorSlot] = useState<HTMLDivElement | null>(null);
   const mainContent = useRef<HTMLElement>(null);
   const previousTab = useRef(activeTab);
   useEffect(() => {
@@ -287,7 +288,7 @@ export const Layout: React.FC<{
     { id: "dashboard", label: membership.cinematic ? 'Dashboard' : t("nav.today"), shortLabel: t("nav.today"), icon: <LayoutDashboard size={20} /> },
     { id: "planner", label: t("nav.planner"), shortLabel: t("nav.plan"), icon: <Calendar size={20} /> },
     { id: "tutor", label: t("nav.tutor"), shortLabel: t("nav.tutor"), icon: <MessageSquare size={20} /> },
-    { id: "notes", label: t("nav.library"), shortLabel: t("nav.library"), icon: <BookOpen size={20} /> },
+    { id: "notes", label: t("nav.library"), shortLabel: locale === "uz" ? "Qaydlar" : locale === "ru" ? "Заметки" : t("nav.library"), icon: <BookOpen size={20} /> },
     { id: "focus", label: t("nav.focus"), shortLabel: t("nav.focus"), icon: <Timer size={20} /> },
   ];
   const secondaryMenuItems = [
@@ -753,7 +754,7 @@ export const Layout: React.FC<{
 
           <div className="flex items-center gap-8">
             <div className="flex items-center gap-5 translate-y-1">
-               <XpIndicator/>
+               {activeTab !== "tutor" && <div ref={setTutorSlot} className="hidden lg:block" />}<XpIndicator/>
                <HeaderLanguagePicker/>
                {renderThemeToggleButton()}
                <div className="relative z-[400]">
@@ -807,7 +808,7 @@ export const Layout: React.FC<{
         )}
         {isReadOnlyAudit && <p role="status" className="audit-mode-notice relative z-10 shrink-0 px-4 py-1 text-xs">{isLocalAi ? t("audit.localAi") : t("audit.readOnly")}</p>}
         {activeTab === "community" && presenceError && <p role="status" className="relative z-10 shrink-0 bg-amber-50 px-4 py-1 text-xs text-amber-900 dark:bg-amber-900 dark:text-amber-100">{presenceError}</p>}
-        {activeTab !== "tutor" && <FloatingTutor activeTab={activeTab} />}
+        {activeTab !== "tutor" && <FloatingTutor activeTab={activeTab} slot={tutorSlot} />}
       </main>
 
       <nav aria-label="Primary navigation" className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-[120] grid grid-cols-5 border-t px-2 pt-2 lg:hidden">

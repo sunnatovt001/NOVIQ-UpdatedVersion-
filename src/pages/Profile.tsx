@@ -511,7 +511,7 @@ export const Profile = () => {
 
             <h3 className="font-display text-3xl font-bold text-slate-950 dark:text-white">{profile?.displayName || copy.student}</h3>
             <p className="mt-2 break-all text-sm text-slate-500 dark:text-slate-400">{profile?.email}</p>
-            {cinematic ? <span className="pf-plan-badge"><Crown size={14}/>NOVIQ PRO</span> : <><span className="fpf-free-badge">Free plan</span><button type="button" className="fpf-avatar-button" onClick={openAvatarPicker}>{copy.changeAvatar}</button></>}
+            {cinematic ? <span className="pf-plan-badge"><Crown size={14}/>NOVIQ PRO</span> : <><span className="fpf-free-badge">{locale === 'uz' ? 'Bepul tarif' : locale === 'ru' ? 'Бесплатный тариф' : 'Free plan'}</span><button type="button" className="fpf-avatar-button" onClick={openAvatarPicker}>{copy.changeAvatar}</button></>}
             <div className="pf-legacy-actions mt-6 flex items-center justify-center gap-4">
               {formData.showActionButtons && (
                 <button
@@ -533,12 +533,12 @@ export const Profile = () => {
               </button>
             </div>
 
-            {premiumAvatars && <div className="pro-profile-avatars mt-6">
-              <p className="mb-3 text-sm font-semibold text-slate-700 dark:text-slate-200">{locale === 'uz' ? 'Premium avatarlar' : locale === 'ru' ? 'Премиум-аватары' : 'Premium avatars'}</p>
+            {premiumAvatars && <details className="pro-profile-avatars mt-6">
+              <summary className="cursor-pointer mb-3 text-sm font-semibold text-slate-700 dark:text-slate-200">{locale === 'uz' ? 'Premium avatarlar' : locale === 'ru' ? 'Премиум-аватары' : 'Premium avatars'}</summary>
               <div className="grid grid-cols-4 gap-3" aria-label="Premium avatars">
                 {avatarOptions(true).map((src, index) => <button key={src} type="button" aria-label={`Choose premium avatar ${index + 1}`} aria-pressed={avatarSrc === src} onClick={() => { openAvatarPicker(); setSelectedPreset(src); }} className={cn('aspect-square min-h-11 overflow-hidden rounded-full border-2 p-0.5', avatarSrc === src ? 'border-blue-500' : 'border-transparent')}><img src={src} alt="" className="h-full w-full rounded-full object-cover"/></button>)}
               </div>
-            </div>}
+            </details>}
             {cinematic && <div className="pf-upload"><p>{ui.avatars}</p><button type="button" onClick={()=>fileInputRef.current?.click()}><Upload size={17}/>{ui.upload}</button><small>JPG, PNG · max 8 MB</small></div>}
 
             <div className="pf-legacy-metrics mt-8 grid grid-cols-2 gap-3">

@@ -1142,3 +1142,37 @@ body:has([data-focus-expanded="true"]) {overflow:hidden;}
 .noviq-app:has([data-focus-expanded="true"]) header:not([data-focus-zone] header) {display:none!important;}
 .noviq-app :has([data-focus-expanded="true"]) {z-index:auto!important;}
 .noviq-app.pro-environment [data-focus-zone]:is(:fullscreen,[data-focus-expanded="true"]) {background:var(--noviq-bg,#f8fbff)!important;position:fixed;inset:0;z-index:450;padding: max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border-radius:0;}
+
+@media(max-width:640px) {
+  .noviq-app .liquid-library-heading > button.liquid-primary { display:none; }
+  .noviq-app .pf-identity > .relative.mx-auto, .noviq-app .pf-identity > .relative.mx-auto > .overflow-hidden { width:96px!important; height:96px!important; margin-bottom:12px!important; }
+  .noviq-app .pf-identity > .relative.mx-auto > button { width:38px; height:38px; bottom:0; right:0; }
+}
+@media(max-width:500px) and (max-height:800px) {
+  .noviq-app :is(.free-focus .ff-dial,.pro-focus-dial) { width: min(55vw,210px)!important; height: min(55vw,210px)!important; margin-top:12px!important; }
+  .noviq-app :is(.free-focus .ff-dial,.pro-focus-dial) button { font-size:clamp(40px,13vw,55px)!important; }
+}
+
+/* Keep the action row reachable on short phone screens. */
+@media(max-width:500px) and (max-height:800px) {
+  .noviq-app [data-focus-zone] .focus-lock-controls { margin-block: 0 6px; padding-block: 0; }
+  .noviq-app [data-focus-zone] header:has([aria-controls="focus-help"]) { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items:center; gap:6px; margin:0 0 8px; }
+  .noviq-app [data-focus-zone] header:has([aria-controls="focus-help"]) h1 { font-size:18px; line-height:1.2; }
+  .noviq-app [data-focus-zone] header:has([aria-controls="focus-help"]) p { display:none; }
+  .noviq-app [data-focus-zone] [aria-controls="focus-help"] { font-size:11px; padding:6px; max-width:105px; min-height:40px; }
+  .noviq-app [data-focus-zone] .mt-7.grid-cols-3 { margin-top:6px; }
+  .noviq-app [data-focus-zone] :is(.ff-dial,.pro-focus-dial) > div > div > :is(svg,.inline-flex) { display:none; }
+  .noviq-app [data-focus-zone] :is(.ff-dial,.pro-focus-dial) + .grid { margin-top:14px; }
+}
+@media(max-width:640px) {
+  .noviq-app .gp-page .gp-hero-action { flex-wrap:wrap; gap:10px; }
+  .noviq-app .gp-page .gp-total { padding-bottom:16px; border-bottom:1px solid var(--noviq-border); }
+  .noviq-app .tutor-workspace .tutor-audio-controls { flex-wrap:wrap; gap:4px; }
+  .noviq-app .tutor-workspace .tutor-audio-controls > [role=status] { flex:1; white-space:normal; padding:4px; min-width:74px; }
+  .noviq-app .tutor-workspace .tutor-audio-controls > button:disabled { display:none; }
+}
+.noviq-app.dark .mobile-bottom-nav button[aria-current=page],
+.noviq-app.dark .free-today .today-card span.text-sm.font-semibold.rounded-lg,
+.noviq-app.dark .free-library .fl-heading button:not(.fl-primary),
+.noviq-app.dark .smart-planner.sp-v21 .sp-initial .sp-text { color:#bbd4ff!important; }
+.noviq-app.dark .smart-planner.sp-v21 .sp-initial .sp-primary { background:#274cca!important; color:white!important; }

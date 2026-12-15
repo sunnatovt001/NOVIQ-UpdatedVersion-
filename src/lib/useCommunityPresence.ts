@@ -1,10 +1,12 @@
+import { useLocale } from "@/src/contexts/LocaleContext";
 import { useEffect, useState } from "react";
 import { httpsCallable } from "@/src/lib/callable";
 import { functions } from "./firebase";
 import { isReadOnlyAudit } from "./auditMode";
 
 export function useCommunityPresence(uid?: string) {
-  const [error, setError] = useState("");
+  const { locale } = useLocale();
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!uid || isReadOnlyAudit) return;
     const sessionId = crypto.randomUUID();
@@ -15,9 +17,9 @@ export function useCommunityPresence(uid?: string) {
       pending = true;
       try {
         await update({ sessionId, online: live && document.visibilityState === "visible" && navigator.onLine });
-        if (live) setError("");
+        if (live) setFailed(false);
       } catch {
-        if (live) setError("Your online status could not be updated. The app will retry automatically.");
+        if (live) setFailed(true);
       } finally {
         pending = false;
         if (queued) { queued = false; void heartbeat(); }
@@ -37,5 +39,8 @@ export function useCommunityPresence(uid?: string) {
       void heartbeat();
     };
   }, [uid]);
-  return error;
+  if (!uid || !failed) return "";
+  if (locale === "uz") return "Onlayn holatingiz yangilanmadi. Ilova avtomatik qayta urinadi.";
+  if (locale === "ru") return "Не удалось обновить сетевой статус. Попробуем снова автоматически.";
+  return "Your online status could not be updated. The app will retry automatically.";
 }

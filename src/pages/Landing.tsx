@@ -142,8 +142,8 @@ export const Landing = () => {
             <ul className="nl-checklist">{copy.showcasePoints.map(point => <li key={point}><Check size={13} aria-hidden="true"/>{point}</li>)}</ul>
           </div>
           <figure className="nl-device-showcase">
-            <div className="nl-laptop"><img src="/landing/pro-dashboard-desktop.webp" srcSet="/landing/pro-dashboard-desktop-small.webp 720w, /landing/pro-dashboard-desktop.webp 1440w" sizes="(max-width: 599px) calc(100vw - 70px), (max-width: 899px) 50vw, 680px" alt={copy.screenshotAlt} width="1440" height="960" loading="lazy" decoding="async"/></div>
-            <div className="nl-phone"><img src="/landing/pro-dashboard-mobile.webp" srcSet="/landing/pro-dashboard-mobile-small.webp 195w, /landing/pro-dashboard-mobile.webp 390w" sizes="(max-width: 599px) 24vw, 160px" alt={copy.mobileAlt} width="390" height="844" loading="lazy" decoding="async"/></div>
+            <div className="nl-laptop"><a href="/landing/pro-dashboard-desktop.webp" target="_blank" rel="noopener" aria-label={copy.screenshotAlt}><img src="/landing/pro-dashboard-desktop.webp" srcSet="/landing/pro-dashboard-desktop-small.webp 720w, /landing/pro-dashboard-desktop.webp 1440w" sizes="(max-width: 599px) calc(100vw - 70px), (max-width: 899px) 50vw, 680px" alt={copy.screenshotAlt} width="1440" height="960" loading="lazy" decoding="async"/></a></div>
+            <div className="nl-phone"><a href="/landing/pro-dashboard-mobile.webp" target="_blank" rel="noopener" aria-label={copy.mobileAlt}><img src="/landing/pro-dashboard-mobile.webp" srcSet="/landing/pro-dashboard-mobile-small.webp 195w, /landing/pro-dashboard-mobile.webp 390w" sizes="(max-width: 599px) 24vw, 160px" alt={copy.mobileAlt} width="390" height="844" loading="lazy" decoding="async"/></a></div>
             <figcaption>{copy.screenshotCaption}</figcaption>
           </figure>
         </section>

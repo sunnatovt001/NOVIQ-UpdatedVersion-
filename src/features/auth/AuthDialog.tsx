@@ -247,8 +247,8 @@ export const AuthDialog = ({ mode, onClose, onModeChange }: AuthDialogProps) => 
           </div>
         </aside>
 
-        <div className="p-5 pt-16 sm:p-8 sm:pt-16 lg:p-10">
-          <div className="mb-8 flex items-center gap-3 lg:hidden">
+        <div className="p-4 pt-5 sm:p-8 sm:pt-16 lg:p-10">
+          <div className="mb-4 flex items-center gap-3 lg:hidden">
             <img
               src={LOGO_SRC}
               alt="Noviq logo"
@@ -257,11 +257,11 @@ export const AuthDialog = ({ mode, onClose, onModeChange }: AuthDialogProps) => 
             <span className="text-lg font-black tracking-tight">Noviq</span>
           </div>
 
-          <div className="mb-8 grid grid-cols-2 rounded-full border border-slate-200 bg-slate-100 p-1">
+          <div className="mb-4 sm:mb-8 grid grid-cols-2 rounded-full border border-slate-200 bg-slate-100 p-1">
             <button
               type="button"
               onClick={() => switchMode("login")}
-              className={`rounded-full px-4 py-3 text-sm font-bold transition ${
+              className={`rounded-full px-1 sm:px-4 py-3 text-sm font-bold transition ${
                 !isSignup
                   ? "bg-white text-slate-950 shadow-sm shadow-slate-950/[0.06]"
                   : "text-slate-500 hover:text-slate-900"
@@ -272,7 +272,7 @@ export const AuthDialog = ({ mode, onClose, onModeChange }: AuthDialogProps) => 
             <button
               type="button"
               onClick={() => switchMode("signup")}
-              className={`rounded-full px-4 py-3 text-sm font-bold transition ${
+              className={`rounded-full px-1 sm:px-4 py-3 text-sm font-bold transition ${
                 isSignup
                   ? "bg-white text-slate-950 shadow-sm shadow-slate-950/[0.06]"
                   : "text-slate-500 hover:text-slate-900"
@@ -282,7 +282,7 @@ export const AuthDialog = ({ mode, onClose, onModeChange }: AuthDialogProps) => 
             </button>
           </div>
 
-          <div className="mb-7">
+          <div className="mb-4 sm:mb-7">
             <p className="text-xs font-black uppercase tracking-[0.2em] text-cyan-600">
               {isSignup ? copy.newAccount : copy.returning}
             </p>
@@ -292,7 +292,7 @@ export const AuthDialog = ({ mode, onClose, onModeChange }: AuthDialogProps) => 
             <p className="mt-3 max-w-md text-sm leading-6 text-slate-500">{subtitle}</p>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-2 grid-cols-3">
             {socialProviders.map((provider) => {
               const Icon = provider.icon;
               const isLoading = socialSubmittingProvider === provider.id;
@@ -303,7 +303,7 @@ export const AuthDialog = ({ mode, onClose, onModeChange }: AuthDialogProps) => 
                   type="button"
                   onClick={() => handleSocialAuth(provider.id)}
                   disabled={isSubmitting || isResetting || Boolean(socialSubmittingProvider)}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 text-sm font-black text-slate-900 shadow-sm shadow-slate-950/[0.04] transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="inline-flex flex-col sm:flex-row min-h-12 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-1 text-xs sm:text-sm font-black text-slate-900 shadow-sm shadow-slate-950/[0.04] transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isLoading ? <Loader2 size={18} className="animate-spin" /> : <Icon size={18} />}
                   {provider.label}
@@ -312,7 +312,7 @@ export const AuthDialog = ({ mode, onClose, onModeChange }: AuthDialogProps) => 
             })}
           </div>
 
-          <div className="my-6 flex items-center gap-4">
+          <div className="my-3 sm:my-6 flex items-center gap-4">
             <div className="h-px flex-1 bg-slate-200" />
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">{copy.orEmail}</span>
             <div className="h-px flex-1 bg-slate-200" />

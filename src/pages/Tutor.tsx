@@ -83,7 +83,7 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
             </p>
           </div>
         </div>
-        <div className="flex max-w-full items-center gap-2 overflow-x-auto">
+        <div className="tutor-audio-controls flex max-w-full flex-wrap items-center gap-2">
           <div className="shrink-0 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-black uppercase tracking-widest text-slate-300">
             {localProvider ? "Saidamin AI" : activePro ? "Pro AI" : t("tutor.freeRemaining").replace("{count}", String(remainingTutorMessages))}
           </div>

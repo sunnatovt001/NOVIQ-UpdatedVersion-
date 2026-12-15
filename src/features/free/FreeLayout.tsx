@@ -232,6 +232,7 @@ export const Layout: React.FC<{
 }> = ({ children, activeTab, setActiveTab }) => {
   const { profile, signOut, user } = useAuth();
   const { t, locale } = useLocale();
+  const [tutorSlot, setTutorSlot] = useState<HTMLDivElement | null>(null);
   const mainContent = useRef<HTMLElement>(null);
   const previousTab = useRef(activeTab);
   useEffect(() => {
@@ -281,7 +282,7 @@ export const Layout: React.FC<{
     { id: "dashboard", label: "Dashboard", shortLabel: t("nav.today"), icon: <LayoutDashboard size={20} /> },
     { id: "planner", label: t("nav.planner"), shortLabel: t("nav.plan"), icon: <Calendar size={20} /> },
     { id: "tutor", label: t("nav.tutor"), shortLabel: t("nav.tutor"), icon: <MessageSquare size={20} /> },
-    { id: "notes", label: t("nav.library"), shortLabel: t("nav.library"), icon: <BookOpen size={20} /> },
+    { id: "notes", label: t("nav.library"), shortLabel: locale === "uz" ? "Qaydlar" : locale === "ru" ? "Заметки" : t("nav.library"), icon: <BookOpen size={20} /> },
     { id: "focus", label: t("nav.focus"), shortLabel: t("nav.focus"), icon: <Timer size={20} /> },
   ];
   const secondaryMenuItems = [
@@ -740,7 +741,7 @@ export const Layout: React.FC<{
       <main ref={mainContent} tabIndex={-1} aria-label={[...primaryMenuItems, ...secondaryMenuItems].find(item => item.id === activeTab)?.label} className="relative flex flex-1 flex-col overflow-hidden pb-[calc(4.75rem+env(safe-area-inset-bottom))] pt-[calc(5rem+env(safe-area-inset-top))] lg:pb-0 lg:pt-0">
         {!membership.cinematic && <PointerDots dark={isDarkTheme} />}
         <div className="app-main-surface pointer-events-none absolute inset-0 rounded-[2rem] border border-[#E5E7EB] bg-white/45" />
-        {activeTab === "dashboard" && <div className="ft-toolbar relative z-[300] hidden h-14 shrink-0 items-center justify-between px-10 lg:flex xl:px-14"><div className="ft-toolbar-location"><LayoutDashboard size={18} aria-hidden="true"/><span><small>{t("shell.workspace")}</small><strong>Dashboard</strong></span></div><div className="flex items-center gap-3"><XpIndicator/><HeaderLanguagePicker/>{renderThemeToggleButton()}<div className="relative"><button type="button" className="theme-toggle flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E5E7EB] bg-white" aria-label={t('shell.notifications')} data-notification-trigger aria-expanded={notificationsOpen} onClick={()=>setNotificationsOpen(current=>!current)}><Bell size={18}/></button>{notificationDropdown}</div></div></div>}
+        {activeTab === "dashboard" && <div className="ft-toolbar relative z-[300] hidden h-14 shrink-0 items-center justify-between px-10 lg:flex xl:px-14"><div className="ft-toolbar-location"><LayoutDashboard size={18} aria-hidden="true"/><span><small>{t("shell.workspace")}</small><strong>Dashboard</strong></span></div><div className="flex items-center gap-3"><div ref={setTutorSlot} className="hidden lg:block" /><XpIndicator/><HeaderLanguagePicker/>{renderThemeToggleButton()}<div className="relative"><button type="button" className="theme-toggle flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E5E7EB] bg-white" aria-label={t('shell.notifications')} data-notification-trigger aria-expanded={notificationsOpen} onClick={()=>setNotificationsOpen(current=>!current)}><Bell size={18}/></button>{notificationDropdown}</div></div></div>}
         {activeTab !== "dashboard" && <header className={cn("relative z-[300] hidden shrink-0 items-center justify-between lg:flex", activeTab === "tutor" ? "h-20 px-5" : "h-28 px-10 xl:px-14")}>
           {activeTab === "tutor" && isFreeWorkspace ? (
             <div className="ftu-page-title">
@@ -758,7 +759,7 @@ export const Layout: React.FC<{
 
           <div className="flex items-center gap-8">
             <div className="flex items-center gap-5 translate-y-1">
-               <XpIndicator/>
+               {activeTab !== "tutor" && <div ref={setTutorSlot} className="hidden lg:block" />}<XpIndicator/>
                <HeaderLanguagePicker/>
                {renderThemeToggleButton()}
                <div className="relative z-[400]">
@@ -812,7 +813,7 @@ export const Layout: React.FC<{
         )}
         {isReadOnlyAudit && <p role="status" className="audit-mode-notice relative z-10 shrink-0 px-4 py-1 text-xs">{isLocalAi ? t("audit.localAi") : t("audit.readOnly")}</p>}
         {activeTab === "community" && presenceError && <p role="status" className="relative z-10 shrink-0 bg-amber-50 px-4 py-1 text-xs text-amber-900 dark:bg-amber-900 dark:text-amber-100">{presenceError}</p>}
-        {activeTab !== "tutor" && <FloatingTutor activeTab={activeTab} />}
+        {activeTab !== "tutor" && <FloatingTutor activeTab={activeTab} slot={tutorSlot} />}
       </main>
 
       <nav aria-label="Primary navigation" className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-[120] grid grid-cols-5 border-t px-2 pt-2 lg:hidden">

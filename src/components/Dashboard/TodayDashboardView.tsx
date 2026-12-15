@@ -81,8 +81,14 @@ const WEEKDAY_LABELS = {
   ru: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
 } as const;
 
+function formatUzbekDate(date: Date) {
+  const weekdays = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
+  const months = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+  return `${weekdays[date.getDay()]}, ${date.getDate()}-${months[date.getMonth()]}`;
+}
+
 const formatToday = (locale: keyof typeof DATE_LOCALES) =>
-  new Intl.DateTimeFormat(DATE_LOCALES[locale], {
+  locale === 'uz' ? formatUzbekDate(new Date()) : new Intl.DateTimeFormat(DATE_LOCALES[locale], {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -267,11 +273,10 @@ export const TodayDashboardView = ({
                     )}
                   </div>
                 ))
-              ) : (
+              ) : freeDesign ? null : (
                 <div className="ft-empty py-6 text-center">
-                  {freeDesign&&<CalendarDays size={43} aria-hidden="true"/>}
-                  <p className="text-sm font-semibold text-[var(--noviq-text)]">{freeDesign ? words.empty : t("today.noMission")}</p>
-                  <p className="mt-1 text-sm text-[var(--noviq-muted)]">{freeDesign ? words.saved : t("today.createSteps")}</p>
+                  <p className="text-sm font-semibold text-[var(--noviq-text)]">{t("today.noMission")}</p>
+                  <p className="mt-1 text-sm text-[var(--noviq-muted)]">{t("today.createSteps")}</p>
                 </div>
               )}
             </div>

@@ -22,6 +22,11 @@ const origin='http://127.0.0.1:4184',uid='reference-controls',scope='controls-'+
  console.log('PASS current Free trial dialog follows the theme; consent required; dismissing never grants access');
  const now=Date.now();await api('seed',{records:{[`users/${uid}`]:{...profile,subscription:{plan:'pro',status:'active',currentPeriodEnd:new Date(now+30*86400000).toISOString()}},[`users/${uid}/proExperience/onboarding`]:{completed:true},[`users/${uid}/decks/deck`]:{title:'Controls deck',subject:'Science',tags:[],updatedAt:new Date(now).toISOString()},[`users/${uid}/decks/deck/cards/card`]:{front:'Question',back:'Answer',order:0,deckId:'deck',updatedAt:new Date(now).toISOString()}}});
  await page.goto(base+'#/dashboard');await page.reload();await page.locator('.glass-dashboard').waitFor();
+ const launcher=page.getByRole('button',{name:'Open Saidamin Noviq Tutor',exact:true});
+ await launcher.waitFor();
+ assert.ok(await launcher.evaluate(el=>!!el.closest('[data-pro-shell-header]')));
+ assert.equal(await page.locator('[data-floating-tutor] > button').count(),0);
+ console.log('PASS Tutor launcher stays in the desktop header away from dashboard actions');
  const before=await page.locator('.noviq-app').getAttribute('data-pro-theme');await page.locator('.theme-toggle:visible').click();
  assert.notEqual(await page.locator('.noviq-app').getAttribute('data-pro-theme'),before);await page.reload();await page.locator('.glass-dashboard').waitFor();assert.notEqual(await page.locator('.noviq-app').getAttribute('data-pro-theme'),before);
  console.log('PASS Dashboard theme control switches appearance and survives refresh');

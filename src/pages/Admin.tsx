@@ -1,3 +1,4 @@
+import { useLocale } from '@/src/contexts/LocaleContext';
 import { isAdminQuotaError, readAdminUsersCache, saveAdminUsersCache } from '@/src/features/admin/adminRecovery';
 import { visitStreaks } from '@/src/lib/visitStreak';
 import { useActivityClock } from '@/src/lib/useActivityClock';
@@ -90,7 +91,11 @@ import { EmptyState, MetricCard, StatusBadge, Section, AdminChartTooltip } from 
 
 export const Admin = ({ setActiveTab }: { setActiveTab?: (t: string) => void }) => {
   const { profile, isAdmin } = useAuth();
+  const { locale } = useLocale();
+  const tr = (en: string, uz: string, ru: string) => locale === 'uz' ? uz : locale === 'ru' ? ru : en;
   const [dateRange, setDateRange] = useState<RangeKey>("7d");
+  const displayValue = (value: string) => value === "Unknown" ? tr("Unknown", "Noma’lum", "Неизвестно")
+    : value === "Not set" ? tr("Not set", "Belgilanmagan", "Не задано") : value;
   const [adminView, setAdminView] = useState('users');
   const [chartSeries, setChartSeries] = useState<'users'|'events'>('users');
   const [search, setSearch] = useState("");
@@ -845,17 +850,17 @@ export const Admin = ({ setActiveTab }: { setActiveTab?: (t: string) => void }) 
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-[10px] font-extrabold uppercase tracking-[0.28em] text-indigo-600 dark:text-indigo-300">
-                Workspace / Admin
+                {tr("Workspace / Admin", "Ish maydoni / Boshqaruv", "Рабочая область / Админ")}
               </span>
               <StatusBadge tone={errorEntries.length ? "warn" : "good"}>
                 {errorEntries.length ? (quotaExceeded ? "Daily read limit" : "Data unavailable") : cachedUsersAt ? "Saved snapshot" : "Live Firestore"}
               </StatusBadge>
             </div>
             <h2 className="mt-4 font-display text-4xl font-bold tracking-[-0.055em] text-[var(--admin-heading)] sm:text-5xl">
-              Admin overview
+              {tr("Admin overview", "Boshqaruv paneli", "Панель управления")}
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--admin-body)] sm:text-base">
-              A clear view of your learning platform.
+              {tr("A clear view of your learning platform.", "Platformadagi faollik va foydalanuvchilar.", "Активность и пользователи платформы.")}
             </p>
           </div>
 
@@ -874,7 +879,7 @@ export const Admin = ({ setActiveTab }: { setActiveTab?: (t: string) => void }) 
                       : "text-[var(--admin-muted)] hover:text-[var(--admin-heading)]"
                   )}
                 >
-                  {option.label}
+                   {locale === 'uz' ? (option.id === 'today' ? 'Bugun' : option.id === '7d' ? '7 kun' : '30 kun') : locale === 'ru' ? (option.id === 'today' ? 'Сегодня' : option.id === '7d' ? '7 дней' : '30 дней') : option.label}
                 </button>
               ))}
             </div>
@@ -890,7 +895,7 @@ export const Admin = ({ setActiveTab }: { setActiveTab?: (t: string) => void }) 
         </div>
       </header>
 
-      <nav className="ag-tabs" aria-label="Admin sections">{[['overview','Overview'],['users','Users'],['subscriptions','Subscriptions'],['ai','AI usage'],['health','System health']].map(([id,label])=><button type="button" key={id} aria-pressed={adminView===id} onClick={()=>setAdminView(id)}>{label}</button>)}</nav>
+      <nav className="ag-tabs" aria-label={tr("Admin sections", "Boshqaruv bo‘limlari", "Разделы управления")}>{[['overview',tr("Overview", "Umumiy", "Обзор")],['users',tr("Users", "Hisoblar", "Пользователи")],['subscriptions',tr("Subscriptions", "Obunalar", "Подписки")],['ai',tr("AI usage", "AI sarfi", "Использование ИИ")],['health',tr("System health", "Tizim holati", "Состояние системы")]].map(([id,label])=><button type="button" key={id} aria-pressed={adminView===id} onClick={()=>setAdminView(id)}>{label}</button>)}</nav>
 
       {errorEntries.length > 0 && (
         <div className="ag-warning rounded-[1.5rem] border border-amber-200 bg-amber-50 p-5 text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100">
@@ -926,7 +931,7 @@ export const Admin = ({ setActiveTab }: { setActiveTab?: (t: string) => void }) 
       )}
 
       {cachedUsersAt && <p role="status" className="text-sm text-[var(--admin-muted)]">Saved account list · {new Date(cachedUsersAt).toLocaleString()} · not live</p>}
-      {!loadActivity && <div className="admin-panel rounded-2xl border p-4 text-sm"><p>Activity analytics are not loaded. Accounts and their saved streaks are shown below.</p><button type="button" disabled={quotaExceeded} className="mt-3 rounded-xl border px-4 py-2 font-bold disabled:opacity-50" onClick={() => setLoadActivity(true)}>Load activity analytics</button></div>}
+      {!loadActivity && <div className="admin-panel rounded-2xl border p-4 text-sm"><p>{tr("Activity analytics are not loaded. Accounts and their saved streaks are shown below.", "Faollik tahlili yuklanmagan. Quyida hisoblar va o‘qish kunlari ko‘rsatilgan.", "Аналитика не загружена. Ниже показаны аккаунты и серии занятий.")}</p><button type="button" disabled={quotaExceeded} className="mt-3 rounded-xl border px-4 py-2 font-bold disabled:opacity-50" onClick={() => setLoadActivity(true)}>{tr("Load activity analytics", "Faollikni yuklash", "Загрузить аналитику")}</button></div>}
       <div hidden={!loadActivity} data-admin-activity={loadActivity ? "loaded" : "pending"}>
       <div className="ag-metrics grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
@@ -1033,59 +1038,59 @@ export const Admin = ({ setActiveTab }: { setActiveTab?: (t: string) => void }) 
 
       </div>
       <Section
-        title="User management"
+        title={tr("User management", "Foydalanuvchilar", "Пользователи")}
         className="ag-users"
-        eyebrow="Accounts"
-        action={<StatusBadge tone="info">{errors.users && !users.length ? "Unavailable" : `${visibleRows.length} shown`}</StatusBadge>}
+        eyebrow={tr("Accounts", "Hisoblar", "Аккаунты")}
+        action={<StatusBadge tone="info">{errors.users && !users.length ? "Unavailable" : tr(`${visibleRows.length} shown`, `${visibleRows.length} ta`, `Показано: ${visibleRows.length}`)}</StatusBadge>}
       >
-        <div className="mb-5 grid gap-3 xl:grid-cols-[minmax(0,1fr)_170px_210px_190px]">
+        <div className="admin-user-filters mb-5 grid gap-3 xl:grid-cols-[minmax(0,1fr)_170px_210px_190px]">
           <div className="relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--admin-muted)]" size={16} />
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search name, email, goal, or UID"
+              placeholder={tr("Search name, email, goal, or UID", "Ism, email, maqsad yoki UID", "Имя, почта, цель или UID")}
               aria-label="Search users"
               className="admin-input w-full rounded-2xl border py-3 pl-11 pr-4 text-sm outline-none transition"
             />
           </div>
           <select aria-label="Filter by plan" value={planFilter} onChange={(event) => setPlanFilter(event.target.value as PlanFilter)} className="admin-input rounded-2xl border px-4 py-3 text-sm font-semibold outline-none">
-            <option value="all">All plans</option>
+            <option value="all">{tr("All plans", "Barcha tariflar", "Все тарифы")}</option>
             <option value="free">Free</option>
             <option value="pro">Pro</option>
           </select>
           <select aria-label="Filter by goal" value={goalFilter} onChange={(event) => setGoalFilter(event.target.value)} className="admin-input rounded-2xl border px-4 py-3 text-sm font-semibold outline-none">
-            <option value="all">All goals</option>
+            <option value="all">{tr("All goals", "Barcha maqsadlar", "Все цели")}</option>
             {goalOptions.map((goal) => <option key={goal} value={goal}>{goal}</option>)}
           </select>
           <select aria-label="Filter by activity" value={activityFilter} onChange={(event) => setActivityFilter(event.target.value as ActivityFilter)} className="admin-input rounded-2xl border px-4 py-3 text-sm font-semibold outline-none">
-            <option value="all">All activity</option>
-            <option value="online">Online now</option>
-            <option value="active_today">Active today</option>
-            <option value="inactive_7d">Inactive 7d</option>
+            <option value="all">{tr("All activity", "Barcha holatlar", "Вся активность")}</option>
+            <option value="online">{tr("Online now", "Hozir onlayn", "Сейчас онлайн")}</option>
+            <option value="active_today">{tr("Active today", "Bugun faol", "Активны сегодня")}</option>
+            <option value="inactive_7d">{tr("Inactive 7d", "7 kun faol emas", "Неактивны 7 дней")}</option>
           </select>
         </div>
 
         {filteredRows.length ? (
           <div className="CustomScrollbar max-h-[580px] overflow-auto rounded-[1.35rem] border border-[var(--admin-border)]">
-            <table className="w-full min-w-[1080px] text-left text-sm">
+            <table className="admin-users-table w-full min-w-[1080px] text-left text-sm">
               <thead className="sticky top-0 z-10 bg-[var(--admin-panel-solid)] text-[10px] font-extrabold uppercase tracking-[0.16em] text-[var(--admin-muted)]">
                 <tr>
-                  <th className="px-4 py-3.5">User</th>
-                  <th className="px-4 py-3.5">Goal</th>
-                  <th className="px-4 py-3.5">Level</th>
-                  <th className="px-4 py-3.5">Plan</th>
-                  <th className="px-4 py-3.5">Last active</th>
-                  <th className="px-4 py-3.5">Status</th>
-                  <th className="px-4 py-3.5">Current streak</th><th className="px-4 py-3">Best streak</th>
-                  <th className="px-4 py-3.5">Study time</th>
+                  <th className="px-4 py-3.5">{tr("User", "Foydalanuvchi", "Пользователь")}</th>
+                  <th className="px-4 py-3.5">{tr("Goal", "Maqsad", "Цель")}</th>
+                  <th className="px-4 py-3.5">{tr("Level", "Daraja", "Уровень")}</th>
+                  <th className="px-4 py-3.5">{tr("Plan", "Tarif", "Тариф")}</th>
+                  <th className="px-4 py-3.5">{tr("Last active", "Oxirgi faollik", "Последняя активность")}</th>
+                  <th className="px-4 py-3.5">{tr("Status", "Holat", "Статус")}</th>
+                  <th className="px-4 py-3.5">{tr("Current streak", "Joriy ketma-ketlik", "Текущая серия")}</th><th className="px-4 py-3">{tr("Best streak", "Rekord", "Рекорд")}</th>
+                  <th className="px-4 py-3.5">{tr("Study time", "O‘qish vaqti", "Время занятий")}</th>
                   <th className="w-14 px-4 py-3.5" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--admin-border)]">
                 {visibleRows.map((row) => (
                   <tr key={row.id} onClick={() => setSelectedUserId(row.id)} className="admin-table-row cursor-pointer transition">
-                    <td className="px-4 py-4">
+                    <td data-label={tr("User", "Foydalanuvchi", "Пользователь")} className="px-4 py-4">
                       <div className="flex items-center gap-3">
                         {row.raw.photoURL ? (
                           <img src={row.raw.photoURL} alt="" className="h-10 w-10 rounded-2xl object-cover" />
@@ -1096,21 +1101,21 @@ export const Admin = ({ setActiveTab }: { setActiveTab?: (t: string) => void }) 
                         )}
                         <div className="min-w-0">
                           <p className="max-w-[220px] truncate font-bold text-[var(--admin-heading)]">{row.name}</p>
-                          <p className="mt-1 max-w-[220px] truncate text-xs text-[var(--admin-muted)]">{row.email}</p>
+                          <p className="mt-1 max-w-[220px] truncate text-xs text-[var(--admin-muted)]">{displayValue(row.email)}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="max-w-[220px] truncate px-4 py-4 text-[var(--admin-body)]">{row.goal}</td>
-                    <td className="px-4 py-4 text-[var(--admin-body)]">{row.currentLevel}</td>
-                    <td className="px-4 py-4"><StatusBadge tone={row.plan === "pro" ? "info" : "neutral"}>{row.plan}</StatusBadge></td>
-                    <td className="px-4 py-4 text-[var(--admin-muted)]">{formatDateTime(row.lastActive)}</td>
-                    <td className="px-4 py-4"><StatusBadge tone={row.online ? "good" : "neutral"}>{row.online ? "Online" : "Offline"}</StatusBadge></td>
-                    <td className="px-4 py-4 font-bold text-[var(--admin-heading)]">{row.streak}</td><td className="px-4 py-4 font-bold text-[var(--admin-heading)]">{row.bestStreak}</td>
-                    <td className="px-4 py-4 text-[var(--admin-body)]">{formatStudyTime(row.totalStudySeconds)}</td>
+                    <td data-label={tr("Goal", "Maqsad", "Цель")} className="max-w-[220px] truncate px-4 py-4 text-[var(--admin-body)]">{displayValue(row.goal)}</td>
+                    <td data-label={tr("Level", "Daraja", "Уровень")} className="px-4 py-4 text-[var(--admin-body)]">{displayValue(row.currentLevel)}</td>
+                    <td data-label={tr("Plan", "Tarif", "Тариф")} className="px-4 py-4"><StatusBadge tone={row.plan === "pro" ? "info" : "neutral"}>{row.plan}</StatusBadge></td>
+                    <td data-label={tr("Last active", "Oxirgi faollik", "Последняя активность")} className="px-4 py-4 text-[var(--admin-muted)]">{displayValue(formatDateTime(row.lastActive))}</td>
+                    <td data-label={tr("Status", "Holat", "Статус")} className="px-4 py-4"><StatusBadge tone={row.online ? "good" : "neutral"}>{row.online ? tr('Online','Onlayn','Онлайн') : tr('Offline','Oflayn','Офлайн')}</StatusBadge></td>
+                    <td data-label={tr("Current streak", "Joriy ketma-ketlik", "Текущая серия")} className="px-4 py-4 font-bold text-[var(--admin-heading)]">{row.streak}</td><td data-label={tr("Best streak", "Rekord", "Рекорд")} className="px-4 py-4 font-bold text-[var(--admin-heading)]">{row.bestStreak}</td>
+                    <td data-label={tr("Study time", "O‘qish vaqti", "Время занятий")} className="px-4 py-4 text-[var(--admin-body)]">{formatStudyTime(row.totalStudySeconds)}</td>
                     <td className="px-4 py-4">
                       <button
                         type="button"
-                        aria-label={`Open ${row.name}`}
+                        aria-label={`${tr("Open","Ochish","Открыть")} ${row.name}`}
                         onClick={(event) => {
                           event.stopPropagation();
                           setSelectedUserId(row.id);

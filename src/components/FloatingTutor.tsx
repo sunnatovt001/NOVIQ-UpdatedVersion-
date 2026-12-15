@@ -1,7 +1,8 @@
+import { createPortal } from "react-dom";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import ReactMarkdown from "react-markdown";
-import { ChevronRight, MessageSquare, SquarePen, ArrowLeft, Loader2, Maximize2, Minimize2, Send, Sparkles, X } from "lucide-react";
+import { MessageSquare, SquarePen, ArrowLeft, Loader2, Maximize2, Minimize2, Send, X } from "lucide-react";
 import { askTutor } from "@/src/lib/gemini";
 import { useAuth } from "@/src/contexts/AuthContext";
 import { trackUserEvent } from "@/src/lib/analytics";
@@ -23,7 +24,7 @@ type FloatingTutorMessage = {
   content: string;
 };
 
-export const FloatingTutor = ({ activeTab }: { activeTab?: string }) => {
+export const FloatingTutor = ({ activeTab, slot }: { activeTab?: string; slot: HTMLDivElement | null }) => {
   const { user, profile } = useAuth();
   const { locale, t } = useLocale();
   const tutorLanguage: TutorLanguage =
@@ -280,32 +281,23 @@ export const FloatingTutor = ({ activeTab }: { activeTab?: string }) => {
         )}
       </AnimatePresence>
 
-      {!isOpen && (
+      {slot && createPortal(
         <motion.button
           type="button"
           initial={{ scale: 0.92, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
-            ref={launcherRef}
-            onClick={() => setIsOpen(true)}
-          className="saidamin-glass-launcher group relative flex items-center gap-3 rounded-full border border-[#E5E7EB] bg-white p-2 pr-4 text-left text-[#111827] shadow-[0_18px_50px_rgba(17,24,39,0.12)]"
+          ref={launcherRef}
+          onClick={() => setIsOpen(open => !open)}
+          aria-expanded={isOpen}
+          title={t("tutor.open")}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-blue-300 bg-white/80 shadow-sm hover:border-blue-500 focus-visible:outline-2 focus-visible:outline-blue-600"
           aria-label={t("tutor.open")}
         >
-          <span className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-[#3F7D58]/30 bg-white">
-            <img src={SAIDAMIN_AVATAR} alt="Saidamin" className="h-full w-full object-cover object-top" />
-          </span>
-          <span className="relative hidden sm:block">
-            <span className="flex items-center gap-2 text-sm font-black">
-              Saidamin <Sparkles size={14} className="text-[#3F7D58]" />
-            </span>
-            <span className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-[#6B7280]">
-              {t("tutor.launcher")} <ChevronRight size={13} />
-            </span>
-          </span>
-        </motion.button>
+          <img src={SAIDAMIN_AVATAR} alt="" className="h-10 w-10 rounded-full object-cover object-top" />
+        </motion.button>, slot
       )}
-
     </div>
   );
 };

@@ -316,3 +316,12 @@
   .nl-header-dock { min-height: 82px; }
   .nl-header-dock > .nl-header { gap: 8px; }
 }
+
+.nl-device-showcase a { display:block; cursor:zoom-in; }
+.nl-device-showcase a:focus-visible { outline:3px solid #2456e8; }
+.nl-device-showcase :is(.nl-laptop,.nl-phone)::before, .nl-device-showcase :is(.nl-laptop,.nl-phone)::after { pointer-events:none; }
+@media(max-width:500px) {
+  .nl-footer .nl-footer-top nav { display:grid; grid-template-columns:repeat(2,1fr); gap:4px 12px; }
+  .nl-footer .nl-footer-top nav > * { display:flex; align-items:center; min-height:44px; font-size:13px; }
+  .nl-track-chips { gap:6px; }
+}

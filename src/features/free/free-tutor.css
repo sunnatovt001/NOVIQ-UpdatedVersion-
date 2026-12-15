@@ -308,3 +308,8 @@
 @media (prefers-reduced-motion: reduce) {
   .free-tutor-workspace * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+@media (max-width: 640px) {
+  .free-tutor-workspace .ftu-prompts { flex-wrap: wrap; overflow: visible; gap: 4px; }
+  .free-tutor-workspace .ftu-prompts button { white-space: normal; max-width: 100%; min-height: 30px; }
+}
