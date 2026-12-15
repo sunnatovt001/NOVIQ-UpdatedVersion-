@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 (async()=>{
- const browser=await chromium.launch({channel:'chrome',headless:true});
+ const browser=await chromium.launch({channel:process.env.NOVIQ_BROWSER_CHANNEL || 'chrome',headless:true});
  const page=await browser.newPage();const errors=[],passed=[];
  page.on('pageerror',failure=>errors.push(failure.message));
  const go=(params,route='tutor')=>page.goto(`http://127.0.0.1:4180/?testUser=1&${params}#/${route}`,{waitUntil:'domcontentloaded'});

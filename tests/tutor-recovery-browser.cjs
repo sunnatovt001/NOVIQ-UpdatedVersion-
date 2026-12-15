@@ -4,7 +4,7 @@ const origin='http://127.0.0.1:4184',uid='tutor-recovery-user',scope='tutor-reco
 const pro=process.env.NOVIQ_TEST_PRO==='1';
 const subscription=pro?{plan:'pro',status:'active',currentPeriodEnd:new Date(Date.now()+86400000*30).toISOString()}:{plan:'free',status:'active'};
 (async()=>{
- const browser=await chromium.launch({channel:'chrome',headless:true});
+ const browser=await chromium.launch({channel:process.env.NOVIQ_BROWSER_CHANNEL || 'chrome',headless:true});
  try{
   const context=await browser.newContext({viewport:{width:1400,height:1000}}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));

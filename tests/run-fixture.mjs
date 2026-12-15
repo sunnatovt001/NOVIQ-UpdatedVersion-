@@ -25,7 +25,10 @@ try {
     const timer = setTimeout(() => active?.kill(), 240000);
     try {
       const code = await new Promise((resolve, reject) => { active.once('error', reject); active.once('exit', resolve); });
-      if (code !== 0) throw new Error(`${suite} failed (${code})`);
+      if (code !== 0) {
+        if (process.env.GITHUB_ACTIONS) console.error(`::error file=${suite}::Browser suite failed (${code ?? "terminated"})`);
+        throw new Error(`${suite} failed (${code})`);
+      }
     } finally { clearTimeout(timer); active = undefined; }
   }
 } finally {
