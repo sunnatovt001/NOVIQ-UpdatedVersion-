@@ -124,7 +124,7 @@ export const TodayDashboardView = ({
 }: TodayDashboardViewProps) => {
   const { locale, t } = useLocale();
   const visibleTasks = tasks.slice(0, 4);
-  const words=locale==='uz'?{next:'Keyingi qadamingiz shu yerdan boshlanadi',empty:'Aniq kun kichik rejadan boshlanadi.',saved:'Saqlangan vazifalaringiz shu yerda ko‘rinadi.',focus:'Fokus mashg‘ulotini boshlash',explore:'O‘qish maydoningiz imkoniyatlarini kengaytiring.',compare:'Rejalarni solishtirish',none:'Hali fokus mashg‘uloti qayd etilmagan.'}:locale==='ru'?{next:'Ваш следующий шаг начинается здесь',empty:'Ясный день начинается с небольшого плана.',saved:'Здесь появятся сохранённые задачи.',focus:'Начать фокус-сессию',explore:'Откройте больше возможностей для учёбы.',compare:'Сравнить планы',none:'Фокус-сессий пока нет.'}:{next:'Your next step starts here',empty:'A clear day starts with a small plan.',saved:'Your saved tasks will appear here.',focus:'Start a focus session',explore:'Explore a more connected study workspace.',compare:'Compare plans',none:'No focus sessions recorded yet.'};
+  const words=locale==='uz'?{next:'Keyingi qadamingiz shu yerdan boshlanadi',focus:'Fokus mashg‘ulotini boshlash',explore:'O‘qish maydoningiz imkoniyatlarini kengaytiring.',compare:'Rejalarni solishtirish',none:'Hali fokus mashg‘uloti qayd etilmagan.'}:locale==='ru'?{next:'Ваш следующий шаг начинается здесь',focus:'Начать фокус-сессию',explore:'Откройте больше возможностей для учёбы.',compare:'Сравнить планы',none:'Фокус-сессий пока нет.'}:{next:'Your next step starts here',focus:'Start a focus session',explore:'Explore a more connected study workspace.',compare:'Compare plans',none:'No focus sessions recorded yet.'};
 
   const commandForm = (
       <form
