@@ -233,7 +233,6 @@ export const Layout: React.FC<{
 }> = ({ children, activeTab, setActiveTab }) => {
   const { profile, signOut, user } = useAuth();
   const { t, locale } = useLocale();
-  const [tutorSlot, setTutorSlot] = useState<HTMLDivElement | null>(null);
   const mainContent = useRef<HTMLElement>(null);
   const previousTab = useRef(activeTab);
   useEffect(() => {
@@ -754,7 +753,7 @@ export const Layout: React.FC<{
 
           <div className="flex items-center gap-8">
             <div className="flex items-center gap-5 translate-y-1">
-               {activeTab !== "tutor" && <div ref={setTutorSlot} className="hidden lg:block" />}<XpIndicator/>
+               <XpIndicator/>
                <HeaderLanguagePicker/>
                {renderThemeToggleButton()}
                <div className="relative z-[400]">
@@ -808,7 +807,7 @@ export const Layout: React.FC<{
         )}
         {isReadOnlyAudit && <p role="status" className="audit-mode-notice relative z-10 shrink-0 px-4 py-1 text-xs">{isLocalAi ? t("audit.localAi") : t("audit.readOnly")}</p>}
         {activeTab === "community" && presenceError && <p role="status" className="relative z-10 shrink-0 bg-amber-50 px-4 py-1 text-xs text-amber-900 dark:bg-amber-900 dark:text-amber-100">{presenceError}</p>}
-        {activeTab !== "tutor" && <FloatingTutor activeTab={activeTab} slot={tutorSlot} />}
+        {activeTab !== "tutor" && <FloatingTutor activeTab={activeTab} />}
       </main>
 
       <nav aria-label="Primary navigation" className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-[120] grid grid-cols-5 border-t px-2 pt-2 lg:hidden">

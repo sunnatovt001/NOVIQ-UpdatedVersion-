@@ -24,9 +24,11 @@ const origin='http://127.0.0.1:4184',uid='reference-controls',scope='controls-'+
  await page.goto(base+'#/dashboard');await page.reload();await page.locator('.glass-dashboard').waitFor();
  const launcher=page.getByRole('button',{name:'Open Saidamin Noviq Tutor',exact:true});
  await launcher.waitFor();
- assert.ok(await launcher.evaluate(el=>!!el.closest('[data-pro-shell-header]')));
- assert.equal(await page.locator('[data-floating-tutor] > button').count(),0);
- console.log('PASS Tutor launcher stays in the desktop header away from dashboard actions');
+ assert.ok(await launcher.evaluate(el=>{
+   const box=el.getBoundingClientRect();
+   return el.closest('[data-floating-tutor]') && innerWidth-box.right<40 && innerHeight-box.bottom<40;
+ }));
+ console.log('PASS Saidamin floats in the lower right corner of the desktop dashboard');
  const before=await page.locator('.noviq-app').getAttribute('data-pro-theme');await page.locator('.theme-toggle:visible').click();
  assert.notEqual(await page.locator('.noviq-app').getAttribute('data-pro-theme'),before);await page.reload();await page.locator('.glass-dashboard').waitFor();assert.notEqual(await page.locator('.noviq-app').getAttribute('data-pro-theme'),before);
  console.log('PASS Dashboard theme control switches appearance and survives refresh');
