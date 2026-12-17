@@ -1,4 +1,6 @@
-
+import { useState } from "react";
+import "./TutorPro.css";
+import { ArrowUp, ChevronsRight, Sparkles, ClipboardList } from "lucide-react";
 
 import { TutorProControls } from '@/src/features/pro/TutorProControls';
 
@@ -20,10 +22,15 @@ import { useTutorController } from '@/src/features/tutor/useTutorController';
 
 export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void }) => {
   const { tutorModes, locale, t, chat, historyOpen, setHistoryOpen, closeHistory, messages, input, setInput, isTyping, isSpeaking, autoSpeak, setAutoSpeak, attachedFiles, uploadError, historyError, aiError, lastRequest, isDragging, setIsDragging, upgradeOpen, setUpgradeOpen, scrollRef, fileInputRef, activePro, localProvider, remainingTutorMessages, stopSpeaking, voiceMessage, handleToggleListening, addFiles, removeAttachment, submitPrompt, handleSend, userAvatar, newConversation, historyProps } = useTutorController(true);
+  const [collapsed, setCollapsed] = useState(false);
+  const welcome = !messages.some(message => message.role === "user");
+  const copy = (en: string, uz: string, ru: string) => locale === "uz" ? uz : locale === "ru" ? ru : en;
   return (
-    <div data-welcome={!messages.some(message => message.role === "user")} className="tutor-workspace flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-2xl border border-slate-200 shadow-xl sm:rounded-[1.5rem]">
+    <div data-pro-chat={activePro} data-welcome={welcome} data-collapsed={collapsed} className="tutor-workspace flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-2xl border border-slate-200 shadow-xl sm:rounded-[1.5rem]">
       <aside className="hidden w-60 shrink-0 border-r border-slate-200 xl:block" style={{background: "var(--noviq-card)"}}>
+        {activePro && <button type="button" className="history-fold" aria-label={copy("Collapse chat history","Chat tarixini yig‘ish","Свернуть историю")} onClick={() => setCollapsed(true)}><ChevronsRight size={18}/></button>}
         <TutorChatHistory {...historyProps} />
+        {activePro && <footer className="study-links"><button onClick={() => setActiveTab('notes')}><BookOpen size={17}/>{locale === 'uz' ? 'Kutubxonani ochish' : locale === 'ru' ? 'Открыть библиотеку' : 'Open Library'}</button><button onClick={() => setActiveTab('focus')}><ArrowUpRight size={17}/>{locale === 'uz' ? 'Fokusni boshlash' : locale === 'ru' ? 'Начать фокус' : 'Start a focus session'}</button></footer>}
       </aside>
       <TutorHistoryDrawer {...historyProps} open={historyOpen} onClose={closeHistory} />
     <div
@@ -42,8 +49,11 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
         addFiles(event.dataTransfer.files);
       }}
     >
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-2 text-[#111827] xl:hidden">
-        <button type="button" aria-expanded={historyOpen} aria-haspopup="dialog" onClick={() => setHistoryOpen(true)} className="flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-white/10">
+      <div className="chat-switch flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-2 text-[#111827] xl:hidden">
+        <button type="button" aria-expanded={historyOpen} aria-haspopup="dialog" onClick={() => {
+          if (activePro && collapsed && window.matchMedia('(min-width: 1280px)').matches) setCollapsed(false);
+          else setHistoryOpen(true);
+        }} className="flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-white/10">
           <MessageSquare size={18} /> {t("tutor.chats")}
         </button>
         <button type="button" disabled={isTyping} onClick={newConversation} className="flex min-h-11 items-center gap-2 rounded-xl bg-blue-600 px-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">
@@ -60,7 +70,7 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
         }}
       />
 
-      {activePro&&<TutorProControls isTyping={isTyping} {...tutorModes}/> }
+
       <input
         ref={fileInputRef}
         type="file"
@@ -73,22 +83,22 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
         }}
       />
 
-      <div className="flex shrink-0 flex-col gap-2 border-b border-white/10 bg-white/[0.02] p-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-4">
+      <div className="tutor-bar flex shrink-0 flex-col gap-2 border-b border-white/10 bg-white/[0.02] p-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-4">
         <div className="flex items-center gap-4">
           <Avatar src={ASSISTANT_AVATAR} alt="Noviq Tutor" size="lg" />
           <div>
-            <h2 className="font-display text-base font-bold text-white sm:text-xl">{activePro ? 'NOVIQ Tutor' : 'Saidamin - Noviq Tutor'}</h2>
-            <p className="hidden text-[10px] font-black uppercase tracking-widest text-cyan-300 sm:block">
+            <h2 className="font-display text-base font-bold text-white sm:text-xl">{activePro ? <>Saidamin <small>{localProvider ? "AI" : "PRO AI"}</small></> : 'Saidamin - Noviq Tutor'}</h2>
+            {!activePro && <p className="hidden text-[10px] font-black uppercase tracking-widest text-cyan-300 sm:block">
               {t("tutor.coaching")}
-            </p>
+            </p>}
           </div>
         </div>
         <div className="tutor-audio-controls flex max-w-full flex-wrap items-center gap-2">
-          <div className="shrink-0 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-black uppercase tracking-widest text-slate-300">
-            {localProvider ? "Saidamin AI" : activePro ? "Pro AI" : t("tutor.freeRemaining").replace("{count}", String(remainingTutorMessages))}
-          </div>
+          {activePro ? <TutorProControls isTyping={isTyping} {...tutorModes}/> : (<div className="shrink-0 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-black uppercase tracking-widest text-slate-300">
+            {localProvider ? "Saidamin AI" : t("tutor.freeRemaining").replace("{count}", String(remainingTutorMessages))}
+          </div>)}
           <span className="shrink-0 rounded-xl border border-white/10 px-3 py-2 text-xs text-slate-300" role="status">
-            {locale === 'uz' ? 'Javob tili: avtomatik' : locale === 'ru' ? 'Язык ответа: автоматически' : 'Reply language: automatic'}
+            {activePro ? copy("Auto","Avto","Авто") : (locale === 'uz' ? 'Javob tili: avtomatik' : locale === 'ru' ? 'Язык ответа: автоматически' : 'Reply language: automatic')}
           </span>
           <button
             type="button"
@@ -115,7 +125,12 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
       <div ref={scrollRef} className="CustomScrollbar tutor-messages min-h-0 flex-1 space-y-5 overflow-y-auto p-3 sm:p-5">
       {historyError && <div role="alert" className="z-10 shrink-0 bg-amber-50 p-3 text-sm text-amber-900 xl:hidden">{historyError} <button onClick={chat.retry} className="underline">{t("tutor.retryHistory")}</button></div>}
       <TutorSaveStatus message={chat.saveError} retry={chat.retrySaving} />
-        {!messages.some(message => message.role === "user") && <div className="pro-tutor-orb" aria-hidden="true"/>}{messages.map((message) => (
+        {welcome && (activePro ? <section className="tutor-intro">
+          <div className="brand-orbit"><img src="/noviq-logo.jpeg" alt="NOVIQ" /></div>
+          <h1>{copy("What are we learning today?", "Bugun nimani o‘rganamiz?", "Что изучим сегодня?")}</h1>
+          <p>{copy("Ask a question, upload a problem, or practice for an exam.", "Savol bering, masala yuklang yoki imtihonga tayyorlaning.", "Задайте вопрос, загрузите задачу или подготовьтесь к экзамену.")}</p>
+        </section> : <div className="pro-tutor-orb" aria-hidden="true"/>)}
+        {messages.map((message) => activePro && welcome && message.id === "intro" ? null : (
           <div key={message.id} className={cn("flex gap-2.5 sm:gap-3", message.role === "user" && "flex-row-reverse")}>
             <Avatar
               src={message.role === "assistant" ? ASSISTANT_AVATAR : userAvatar}
@@ -291,17 +306,27 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
               disabled={(!input.trim() && attachedFiles.length === 0) || isTyping || voiceMessage.recording || voiceMessage.busy}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 text-sm font-black text-white shadow-xl shadow-blue-500/20 transition hover:bg-blue-500 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100"
             >
-              {isTyping ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
-               {t("tutor.send")}
+              {isTyping ? <Loader2 size={18} className="animate-spin" /> : activePro ? <ArrowUp size={23}/> : <Send size={18} />}
+               <span className={activePro ? "sr-only" : ""}>{t("tutor.send")}</span>
             </button>
           </div>
         </div>
-        <p className="mt-2 hidden text-center text-[11px] font-medium text-slate-500 sm:block">
+        {(!activePro || attachedFiles.length > 0) && <p className="mt-2 hidden text-center text-[11px] font-medium text-slate-500 sm:block">
           {t("tutor.fileHelp")}
-        </p>
+        </p>}
+        {activePro && welcome && <div className="study-starters">
+          {[
+            {icon: Lightbulb, label: copy("Explain a topic","Mavzuni tushuntir","Объясни тему"), prompt: copy("Explain this topic step by step: ","Shu mavzuni bosqichma-bosqich tushuntir: ","Объясни эту тему по шагам: ")},
+            {icon: ClipboardList, label: copy("Quiz me","Meni sina","Проверь меня"), prompt: copy("Quiz me one question at a time on: ","Shu mavzudan bittadan savol ber: ","Задавай по одному вопросу по теме: ")},
+            {icon: Sparkles, label: copy("Give me a hint","Ishora ber","Дай подсказку"), prompt: copy("Give me a hint without revealing the answer: ","Javobini aytmasdan ishora ber: ","Дай подсказку без ответа: ")}
+          ].map(({icon: Icon, label, prompt}) => <button key={label} disabled={isTyping} onClick={() => {
+            setInput(prompt + input);
+            document.querySelector<HTMLTextAreaElement>('.tutor-composer textarea')?.focus();
+          }}><Icon size={22}/>{label}</button>)}
+        </div>}
       </div>
     </div>
-    {activePro && <aside className="liquid-tutor-context" aria-label={locale === 'uz' ? 'O‘rganish vositalari' : locale === 'ru' ? 'Учебные инструменты' : 'Learning tools'}>
+    {activePro && !welcome && <aside className="liquid-tutor-context" aria-label={locale === 'uz' ? 'O‘rganish vositalari' : locale === 'ru' ? 'Учебные инструменты' : 'Learning tools'}>
       <section className="liquid-panel"><span className="liquid-eyebrow">NOVIQ PRO</span><h3>{locale === 'uz' ? 'Chuqurroq o‘rganing' : locale === 'ru' ? 'Изучайте глубже' : 'Go a little deeper'}</h3><p>{locale === 'uz' ? 'Tushuntirishni o‘zingizga moslang.' : locale === 'ru' ? 'Выберите подходящий способ обучения.' : 'Choose how you want to understand the topic.'}</p>
         {[
           { icon: Lightbulb, label: locale === 'uz' ? 'Bosqichma-bosqich tushuntir' : locale === 'ru' ? 'Объясни по шагам' : 'Explain step by step', prompt: locale === 'uz' ? 'Hozirgi mavzuni sodda misollar bilan bosqichma-bosqich tushuntir.' : locale === 'ru' ? 'Объясни текущую тему по шагам с простыми примерами.' : 'Explain the current topic step by step with a simple worked example.' },
@@ -309,7 +334,6 @@ export const Tutor = ({ setActiveTab }: { setActiveTab: (tab: string) => void })
           { icon: ArrowUpRight, label: locale === 'uz' ? 'Faqat hint ber' : locale === 'ru' ? 'Дай подсказку' : 'Give me a hint', prompt: locale === 'uz' ? 'Oxirgi savolimga faqat kichik ishora ber, javobni aytma.' : locale === 'ru' ? 'Дай небольшую подсказку к последнему вопросу, не раскрывая ответ.' : 'Give me a small hint for my last question without revealing the answer.' },
         ].map(({ icon: Icon, label, prompt }) => <button key={label} disabled={isTyping} onClick={() => { setInput(prompt); requestAnimationFrame(() => document.querySelector<HTMLTextAreaElement>('.tutor-composer textarea')?.focus()); }}><Icon size={17}/>{label}</button>)}
       </section>
-      <section className="liquid-panel"><h3>{locale === 'uz' ? 'O‘rganish jarayoni' : locale === 'ru' ? 'Ваш учебный процесс' : 'Keep learning connected'}</h3><p>{locale === 'uz' ? 'Muhim fikrlarni kutubxonaga yozib oling yoki fokus mashg‘ulotini boshlang.' : locale === 'ru' ? 'Сохраните идеи в библиотеку или начните фокус-сессию.' : 'Keep your notes in Library, then put what you learn into practice.'}</p><button onClick={() => setActiveTab('notes')}><BookOpen size={17}/>{locale === 'uz' ? 'Kutubxonani ochish' : locale === 'ru' ? 'Открыть библиотеку' : 'Open Library'}</button><button onClick={() => setActiveTab('focus')}><ArrowUpRight size={17}/>{locale === 'uz' ? 'Fokusni boshlash' : locale === 'ru' ? 'Начать фокус' : 'Start a focus session'}</button></section>
     </aside>}
     </div>
   );

@@ -1,0 +1,53 @@
+.noviq-app.pro-environment.pro-liquid .tutor-workspace[data-pro-chat=true] {
+  & > aside:first-child {
+    order: 2;
+    position: relative;
+    width: clamp(260px,21vw,360px);
+    overflow: hidden;
+  }
+  & > aside:first-child nav {height:calc(100% - 110px)}
+  & nav h3 {font-size:20px}
+  & nav h3 + p, & .tutor-audio-controls button:disabled {display:none}
+  & nav button.bg-blue-600 {justify-content:center}
+  & .history-fold {position:absolute;right:12px;top:14px;padding:6px;border-radius:10px;background:var(--liquid-surface)}
+  & .study-links {margin:0 18px}
+  & .study-links button {display:flex;align-items:center;gap:12px;border-top:1px solid var(--noviq-border);width:100%;padding:15px 0;font-weight:600;font-size:14px}
+  & .study-links svg {color:var(--noviq-accent)}
+  &[data-collapsed=true] > aside:first-child {display:none}
+  &[data-collapsed=true] .chat-switch {display:flex}
+  & .tutor-bar {padding:14px 22px;justify-content:space-between}
+  & .tutor-bar small {display:inline-block;vertical-align:middle;border-radius:8px;padding:4px 9px;background:#1463f7;color:white;font:700 11px system-ui;letter-spacing:1px}
+  & .pro-tutor-controls {padding:0;border:none;background:transparent;flex-wrap:wrap;max-width:100%}
+  & .pro-tutor-controls label:first-child {font-size:0}
+  & .pro-tutor-controls select {font-size:13px;min-height:38px}
+  & .tutor-composer {border-radius:24px;border:1px solid #4689ff;background:var(--liquid-surface);box-shadow:0 9px 26px #0864ef1a;padding:12px;max-width:980px}
+  & .tutor-composer textarea {font-size:16px}
+  & .tutor-composer button.bg-blue-600 {width:48px;height:48px;border-radius:50%;padding:0}
+  &[data-welcome=true] {
+    & .pro-tutor-canvas {overflow-y:auto}
+    & .tutor-messages {flex:1 0 auto;overflow:visible;padding:18px}
+    & .pro-tutor-composer-wrap {padding:12px clamp(12px,2vw,34px) 26px}
+  }
+  & .tutor-intro {text-align:center;color:var(--noviq-text);margin:auto}
+  & .tutor-intro h1 {font-size:clamp(24px,2.7vw,50px);font-weight:780;line-height:1.15;letter-spacing:-.045em;text-wrap:balance}
+  & .tutor-intro p {font-size:clamp(14px,1.17vw,21px);margin-top:10px;color:var(--noviq-muted)}
+  & .brand-orbit {position:relative;width:clamp(90px,18vh,192px);margin:1vh auto 7vh}
+  & .brand-orbit img {border-radius:26%;box-shadow:0 0 0 2px #88dfff,0 10px 44px #2687ff62}
+  & .brand-orbit::before, & .brand-orbit::after {content:"";position:absolute;border:2px solid white;border-radius:50%;box-shadow:0 0 10px #67caff,inset 0 0 10px #67caff}
+  & .brand-orbit::before {inset:40% -36% 26%;transform:rotate(-18deg);clip-path:inset(47% -10% -40%)}
+  & .brand-orbit::after {inset:109% -30% -23%;background:radial-gradient(ellipse,#fff,#5ccdff66 35%,transparent 70%)}
+  & .study-starters {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px auto 0;max-width:980px}
+  & .study-starters button {display:flex;gap:12px;align-items:center;padding:16px;background:var(--liquid-surface);border:1px solid var(--liquid-border);border-radius:18px;font-size:clamp(13px,1vw,18px);font-weight:650;text-align:left}
+  & .study-starters svg {flex:none;box-sizing:content-box;padding:10px;border-radius:14px;background:#178bff18;color:#147cff}
+  & .study-starters button:nth-child(2) svg {background:#9444ff18;color:#9250ff}
+  & .study-starters button:last-child svg {background:#ffba151c;color:#ec9600}
+  & :is(.study-starters,.study-links) button:hover {background:#2589ff18}
+  @media(max-width:900px) {
+    & .study-starters {gap:6px;margin-top:12px}
+    & .study-starters button {flex-direction:column;font-size:12px;text-align:center;padding:10px 4px;gap:6px}
+    & .tutor-bar {padding:8px 12px}
+    & .brand-orbit {width:82px;margin:0 auto 36px}
+    & .tutor-intro p {font-size:13px}
+    &[data-welcome=true] .tutor-messages {padding:12px}
+  }
+}
