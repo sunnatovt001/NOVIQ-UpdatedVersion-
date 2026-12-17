@@ -224,3 +224,52 @@
 .noviq-app.pro-liquid .notebook-ai-panel .notebook-ai-messages {overflow-wrap:anywhere}
 .noviq-app.pro-liquid .notebook-ai-panel .notebook-ai-messages pre {max-width:100%;overflow-x:auto;white-space:pre-wrap}
 @media(min-width:1280px) and (max-width:1499px){.noviq-app.pro-liquid .pro-notebook-workspace{grid-template-columns:210px minmax(0,1fr) 350px}}
+
+/* Smart Planner uses the available workspace width, including when navigation collapses. */
+.noviq-app.pro-liquid .sp-v21.sp-reference:has(.sp-pro-board) {
+  container: planner / inline-size;
+  & .sp-calendar-workspace { grid-template-columns:minmax(0,1fr); padding:0 16px 16px; }
+  & .sp-header { border:0; padding-bottom:4px; flex-wrap:wrap; }
+  & .sp-save-strip { padding-block:8px 16px; }
+  & .sp-pro-board {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(264px,23cqi,340px);
+    gap:16px;
+    align-items:start;
+    overflow:visible;
+  }
+  & .sp-pro-board > div:first-child, & .sp-task-rail, & .sp-ai-planning {
+    min-width:0;
+    background:linear-gradient(135deg,#ffffff12,transparent),var(--liquid-surface);
+    border:1px solid var(--liquid-border);
+    border-radius:20px;
+    box-shadow:inset 0 1px 0 #ffffff40,0 8px 26px #1447860b;
+    overflow:hidden;
+  }
+  & .sp-calendar-toolbar, & .sp-calendar-options { flex-wrap:wrap; gap:8px; }
+  & .sp-calendar-toolbar .sp-actions { flex-wrap:wrap; }
+  & .sp-calendar-toolbar h2 { font-size:20px; font-weight:700; }
+  & .sp-calendar-head { background:#679fff0d; }
+  & .sp-time-day.sp-is-today { background-color:#3689ff0c; }
+  & .sp-hour-line { border-color:color-mix(in srgb,var(--noviq-muted) 16%,transparent); }
+  & .sp-pro-side { display:grid; gap:16px; min-width:0; grid-template-columns:minmax(0,1fr); }
+  & .sp-task-rail { padding:0; }
+  & .sp-task-rail h2 { font-size:17px; }
+  & .sp-task-rail .sp-icon { color:var(--noviq-accent); background:#3689ff15; }
+  & .sp-rail-groups { min-height:150px; max-height:clamp(210px,36dvh,460px); }
+  & .sp-rail-task-title, & .sp-task-group summary { font-size:13px; overflow-wrap:anywhere; }
+  & .sp-ai-planning { background:linear-gradient(125deg,#267cff26,#9585ff12),var(--liquid-surface); }
+  & .sp-ai-planning > summary { padding:20px 16px; flex-flow:column; align-items:stretch; }
+  & .sp-ai-planning > summary span { flex-wrap:wrap; justify-content:space-between; }
+  & .sp-ai-planning > summary strong { flex:1; font-size:15px; }
+  & .sp-ai-planning > summary span:last-child { color:var(--noviq-accent); font-size:12px; }
+  & .sp-ai-content { padding:14px; overflow-wrap:anywhere; }
+  & .sp-ai-content :is(.sp-section-heading,.sp-actions,.sp-choices) { display:flex; flex-flow:column; align-items:stretch; }
+  & .sp-ai-content button { white-space:normal; }
+}
+@container planner (width < 930px) {
+  .noviq-app.pro-liquid .sp-v21.sp-reference .sp-calendar-workspace .sp-pro-board { grid-template-columns:minmax(0,1fr); }
+  .noviq-app.pro-liquid .sp-v21.sp-reference .sp-pro-board .sp-time-scroll { max-height:48dvh; min-height:280px; }
+  .noviq-app.pro-liquid .sp-v21.sp-reference .sp-pro-board .sp-timetable { overflow-x:auto; }
+  .noviq-app.pro-liquid .sp-v21.sp-reference .sp-pro-board .sp-timetable:not(.sp-single-day) > :is(.sp-calendar-head,.sp-all-day,.sp-time-scroll) { min-width:650px; }
+}

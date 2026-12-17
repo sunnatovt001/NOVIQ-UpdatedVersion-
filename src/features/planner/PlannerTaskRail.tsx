@@ -6,12 +6,12 @@ import type { SmartPlan } from './smartPlannerModel';
 import type { SmartCopy } from './smartPlannerCopy';
 import { subjectColor } from './calendarModel';
 
-export function PlannerTaskRail({ plan, c, onAdd, onInspect, onComplete, searchable=false,day,locale='en' }: {
-  searchable?: boolean;day?:string;locale?:string;
+export function PlannerTaskRail({ plan, c, onAdd, onInspect, onComplete, showDayFilter=false, searchable=false,day,locale='en' }: {
+  showDayFilter?: boolean; searchable?: boolean;day?:string;locale?:string;
   plan: SmartPlan; c: SmartCopy; onAdd: () => void;
   onInspect: (id: string) => void; onComplete: (id: string) => void;
 }) {
-  const daily=!!plan.adaptation||plan.tasks.some(t=>t.origin==='ai');
+  const daily=showDayFilter||!!plan.adaptation||plan.tasks.some(t=>t.origin==='ai');
   const [search,setSearch]=useState(''),[todayOnly,setTodayOnly]=useState(daily);
   const wasDaily=useRef(daily);useEffect(()=>{if(daily&&!wasDaily.current)setTodayOnly(true);wasDaily.current=daily;},[daily]);
   const visible=todayOnly?dailyTasks(plan,day||dateKey(Date.now(),plan.timezone)):plan.tasks;
