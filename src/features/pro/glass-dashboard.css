@@ -1,6 +1,5 @@
 /* Reference-led PRO dashboard. All rules stay inside the entitled dashboard. */
 .noviq-app.pro-environment.pro-liquid[data-pro-page=dashboard]{--noviq-text:#080f3d!important;--noviq-muted:#50659c!important;padding:14px;gap:32px;background-color:#dfecff!important;background-image:radial-gradient(ellipse at 75% 20%,#ffffffa8,transparent 55%),url('/pro/dashboard-background.png')!important}
-.noviq-app.pro-environment.pro-liquid[data-pro-page=dashboard]>main{background:transparent!important;border:0!important;border-radius:0;box-shadow:none}
 .noviq-app.pro-environment.pro-liquid[data-pro-page=dashboard] [data-page-scroll]{padding:20px 10px 4px 16px}
 .glass-dashboard{color:var(--noviq-text);font-size:15px;max-width:1510px;margin:auto}
 .glass-dashboard h1,.glass-dashboard h2,.glass-dashboard p{margin:0}.glass-dashboard h2{font-size:20px;font-weight:750;letter-spacing:-.04em}.glass-dashboard a{text-decoration:none}.glass-dashboard button{cursor:pointer}.glass-dashboard button:disabled{cursor:not-allowed}.glass-dashboard ::selection{background:#247aff;color:white}
